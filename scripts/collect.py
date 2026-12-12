@@ -20,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-UA = os.environ.get("SEC_USER_AGENT", "13f-tracker personal-use")
+# 환경 변수 값에 BOM, 줄바꿈, 비ASCII 문자가 섞여도 HTTP 헤더로 안전하게 보내도록 정리한다.
+UA = (os.environ.get("SEC_USER_AGENT") or "13f-tracker personal-use").encode("ascii", "ignore").decode().strip() or "13f-tracker personal-use"
 FIGI_KEY = os.environ.get("OPENFIGI_KEY")
 NASDAQ_CODES = {"UQ", "UW", "UR"}  # OpenFIGI exchCode: Nasdaq GS / GM / CM 계열
 
