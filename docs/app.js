@@ -300,7 +300,7 @@ function fmtTime(ts, per) {
 function chartHtml() {
   const open = localStorage.getItem('13f.chart') === '1';
   return `<section class="chart" id="chart" aria-label="주가 차트">
-    <button type="button" class="chtoggle" aria-expanded="${open}" aria-controls="cpanel"><span class="clabel">주가 차트</span><span class="csum">불러오는 중</span><span class="car" aria-hidden="true">▾</span></button>
+    <button type="button" class="chtoggle" aria-expanded="${open}" aria-controls="cpanel"><span class="clabel">주가 차트</span><span class="csum"></span><span class="car" aria-hidden="true">▾</span></button>
     <div class="cpanel" id="cpanel"${open ? '' : ' hidden'}>
       <div class="range" role="group" aria-label="기간">${RANGES.map(([k, l]) => `<button type="button" data-per="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
       <div class="chead"><b class="cpx"></b><span class="cchg"></span><span class="ctime"></span></div>
@@ -326,8 +326,7 @@ async function initChart(t, bands) {
     return;
   }
   box._rec = rec;
-  const y = pickSeries(rec, '1y');
-  $('.csum', box).innerHTML = y ? `1년 ${chgTag((y.C[y.C.length - 1] / y.C[0] - 1) * 100)}` : '';
+  $('.csum', box).textContent = '';
   const ok = RANGES.filter(([k]) => pickSeries(rec, k));
   $$('.range button', box).forEach(b => { b.disabled = !ok.some(([k]) => k === b.dataset.per); });
   $('.range', box).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) paintChart(box, b.dataset.per); });
