@@ -27,7 +27,7 @@ const PAGE = 60;
 
 /* ---------- 상태 ---------- */
 const S = {
-  invs: [], secs: {}, prices: {}, sel: new Set(), generated: '',
+  invs: [], secs: {}, prices: {}, sel: new Set(), tagsOn: new Set(), generated: '',
   mine: LS.get('mine', []),
   f: Object.assign({ nasdaq: false, notMine: false, min: 2, sort: 'n', q: '' }, LS.get('f', {})),
   invQ: '', shown: PAGE, rowsByC: new Map(), tickerIdx: new Map(),
@@ -174,13 +174,13 @@ function renderInvestors() {
   const sig = [...S.sel].sort().join();
   $$('#presets .chip').forEach(b => {
     const p = b.dataset.p; let on = false;
-    if (p === '*') on = active.every(i => S.sel.has(i.id));
-    else if (p !== '-') { const g = active.filter(i => i.tags.includes(p)); on = g.length > 0 && g.length === S.sel.size && g.every(i => S.sel.has(i.id)); }
+    if (p === '*') on = !S.tagsOn.size && active.every(i => S.sel.has(i.id));
+    else if (p !== '-') on = S.tagsOn.has(p);
     b.setAttribute('aria-pressed', String(on));
   });
   void sig;
 }
-function saveSel() { LS.set('sel', [...S.sel]); }
+function saveSel() { LS.set('sel', [...S.sel]); LS.set('tags', [...S.tagsOn]); }
 
 /* ---------- 투자자 소개 ---------- */
 function invStats(inv) {
@@ -468,13 +468,18 @@ function bind() {
   $('#invlist').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
     e.target.checked ? S.sel.add(id) : S.sel.delete(id);
+    S.tagsOn.clear(); /* 직접 고르면 스타일 선택과 달라지므로 칩 표시를 푼다 */
     saveSel(); refresh();
   });
   $('#inv-q').addEventListener('input', e => { S.invQ = e.target.value; renderInvestors(); });
+  /* 스타일 칩은 여러 개를 켤 수 있다. 켠 스타일 중 하나라도 해당하는 투자자를 모두 선택한다. */
   $('#presets').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     const p = b.dataset.p, active = S.invs.filter(i => !i.stale);
-    S.sel = new Set(p === '*' ? active.map(i => i.id) : p === '-' ? [] : active.filter(i => i.tags.includes(p)).map(i => i.id));
+    if (p === '*' || p === '-') S.tagsOn.clear();
+    else S.tagsOn.has(p) ? S.tagsOn.delete(p) : S.tagsOn.add(p);
+    S.sel = new Set(p === '*' ? active.map(i => i.id)
+      : active.filter(i => [...S.tagsOn].some(t => i.tags.includes(t))).map(i => i.id));
     saveSel(); refresh();
   });
 
@@ -510,6 +515,10 @@ async function load() {
     const active = S.invs.filter(i => !i.stale);
     const saved = LS.get('sel', null);
     S.sel = new Set((saved || active.map(i => i.id)).filter(id => active.some(i => i.id === id)));
+    /* 저장된 스타일 선택은 실제 선택과 일치할 때만 되살린다 */
+    const tg = new Set(LS.get('tags', []).filter(t => TAGS[t]));
+    const want = new Set(active.filter(i => [...tg].some(t => i.tags.includes(t))).map(i => i.id));
+    S.tagsOn = tg.size && want.size === S.sel.size && [...want].every(id => S.sel.has(id)) ? tg : new Set();
     const latest = active.map(i => i.period).sort().pop();
     $('#asof').textContent = `공시 기준 ${latest}   갱신 ${S.generated.slice(0, 10)}`;
     renderPresets(); syncControls(); refresh();
