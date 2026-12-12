@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>겹침 | 대가들의 포트폴리오에서 겹치는 종목</title>
+<title>쿼럼 투자 | 대가들이 함께 보유한 종목</title>
 <meta name="description" content="SEC 13F 공시로 유명 투자자들이 함께 보유한 종목을 보고, 내 종목과 비교합니다.">
 <meta name="theme-color" content="#F2F3F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101315" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,8 @@
 
 <header class="top">
   <div class="brand">
-    <h1>겹침</h1>
+    <h1>쿼럼 투자</h1>
+    <p class="tagline">대가 여러 명이 함께 보유한 종목만 모아 봅니다</p>
     <p class="asof" id="asof">불러오는 중</p>
   </div>
   <button class="theme" id="theme" type="button" aria-label="화면 모드 전환">다크</button>
@@ -59,7 +60,7 @@
   <main class="main">
     <section class="view" id="v-overlap" aria-labelledby="h-ov">
       <div class="sec-head">
-        <h2 id="h-ov">겹치는 종목</h2>
+        <h2 id="h-ov">종목</h2>
         <span class="count" id="ov-count"></span>
       </div>
 
@@ -108,7 +109,7 @@
 </footer>
 
 <nav class="tabs" aria-label="화면 전환">
-  <button type="button" data-tab="overlap" aria-current="page">겹침</button>
+  <button type="button" data-tab="overlap" aria-current="page">종목</button>
   <button type="button" data-tab="investors">투자자</button>
   <button type="button" data-tab="mine">내 종목</button>
 </nav>

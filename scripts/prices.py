@@ -89,6 +89,8 @@ def main():
             miss += 1
             continue
         rec = {"last": round(rows[-1][1], 2), "lastDate": rows[-1][0], "win": {}}
+        if len(rows) > 1:
+            rec["prev"] = round(rows[-2][1], 2)  # 전일 종가 (일간 등락 계산용)
         for a, b in windows:
             seg = [r for r in rows if a < r[0] <= b]
             if not seg:
@@ -103,6 +105,7 @@ def main():
                 "vwap": round(vwap, 2),
                 "lo": round(min(r[3] for r in seg), 2),
                 "hi": round(max(r[2] for r in seg), 2),
+                "end": round(seg[-1][1], 2),  # 분기 말 종가 (분기 말 대비 등락 계산용)
             }
         out[t] = rec
         if n % 100 == 0:

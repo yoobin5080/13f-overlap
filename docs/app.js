@@ -14,6 +14,14 @@ const usd = n => n >= 1e9 ? '$' + (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? '$' + 
 const px = n => '$' + n.toFixed(2);
 const sgn = (n, d = 0) => (n > 0 ? '+' : '') + n.toFixed(d) + '%';
 const qty = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+/* 등락 표시: 한국식(상승 빨강, 하락 파랑). 색만으로 구분하지 않도록 삼각형과 부호도 함께 쓴다. */
+const r1 = n => Math.round(n * 10) / 10;
+const chgCls = n => (r1(n) > 0 ? 'up' : r1(n) < 0 ? 'dn' : 'flat');
+const arrow = n => (r1(n) > 0 ? '▲' : r1(n) < 0 ? '▼' : '');
+const chgTag = n => `<span class="${chgCls(n)}">${arrow(n)}${Math.abs(r1(n)).toFixed(1)}%</span>`;
+const priceOf = t => (t && S.prices[t]) || null;
+const dayChg = p => (p && p.prev ? (p.last / p.prev - 1) * 100 : null);
+const mdDate = s => (s ? `${+s.slice(5, 7)}/${+s.slice(8, 10)}` : '');
 const TAGS = { value: '가치', growth: '성장', activist: '행동주의', macro: '매크로', concentrated: '집중투자', contrarian: '역발상', quality: '우량주' };
 const PAGE = 60;
 
@@ -87,7 +95,12 @@ function computeRows() {
 const mineSet = () => new Set(S.mine.map(norm));
 const isMine = c => { const t = S.secs[c] && S.secs[c].t; return !!t && mineSet().has(norm(t)); };
 
-/* ---------- 겹침 목록 ---------- */
+/* ---------- 공통 종목 목록 ---------- */
+function rowPx(s) {
+  const p = priceOf(s.t); if (!p) return '';
+  const d = dayChg(p);
+  return `<span class="px"><b>${px(p.last)}</b>${d == null ? '' : ' ' + chgTag(d)}</span>`;
+}
 function renderOverlap() {
   const { map, sel } = computeRows();
   const ms = mineSet();
@@ -126,7 +139,7 @@ function renderOverlap() {
     const label = `${s.t || s.n}, ${r.n}명 보유, 매수 ${r.buy}명, 매도 ${r.cut}명`;
     return `<li><button class="row" data-c="${esc(r.c)}" style="animation-delay:${Math.min(i, 12) * 18}ms" aria-label="${esc(label)}">
       <span class="rk">${String(i + 1).padStart(2, '0')}</span>
-      <span class="id"><span class="tk">${esc(s.t || '티커 없음')}</span>${isMine(r.c) ? '<span class="tag-mine">보유</span>' : ''}<span class="nm">${esc(s.n)}</span></span>
+      <span class="id"><span class="tk">${esc(s.t || '티커 없음')}</span>${rowPx(s)}${isMine(r.c) ? '<span class="tag-mine">보유</span>' : ''}<span class="nm">${esc(s.n)}</span></span>
       <span class="ct">${r.n}<small>/${sel.length}</small></span>
       <span class="dots" style="--cols:${cols}" aria-hidden="true">${dotHtml}</span>
       <span class="chg">${parts.join('') || '<span>이번 분기 변동 없음</span>'}<span>${usd(r.total)}</span></span>
@@ -155,6 +168,7 @@ function renderInvestors() {
       <input type="checkbox" data-id="${esc(i.id)}" ${S.sel.has(i.id) ? 'checked' : ''} ${i.stale ? 'disabled' : ''}><span class="box"></span>
       <span class="who"><b>${esc(i.name)}</b><small>${esc(i.org)}${tags ? ' / ' + esc(tags) : ''}</small></span>
       <span class="meta">${i.stale ? `<span class="warn">공시 오래됨</span><br>${esc(i.period.slice(0, 7))}` : `${n}종목<br>${esc(i.period.slice(0, 7))}`}</span>
+      <button type="button" class="info" data-info="${esc(i.id)}" aria-label="${esc(i.name)} 소개 보기">소개</button>
     </label></li>`;
   }).join('') || `<li class="empty">검색 결과가 없습니다.</li>`;
   const sig = [...S.sel].sort().join();
@@ -167,6 +181,48 @@ function renderInvestors() {
   void sig;
 }
 function saveSel() { LS.set('sel', [...S.sel]); }
+
+/* ---------- 투자자 소개 ---------- */
+function invStats(inv) {
+  const entries = Object.entries(inv.holdings).sort((a, b) => b[1][1] - a[1][1]);
+  const n = entries.length;
+  const top5 = entries.slice(0, 5).reduce((a, [, v]) => a + v[1], 0) / inv.total;
+  const hasPrev = !!inv.prevPeriod;
+  const added = hasPrev ? entries.filter(([c]) => !(c in inv.prev)).length : null;
+  const dropped = hasPrev ? Object.keys(inv.prev).filter(c => !(c in inv.holdings)).length : null;
+  let fit = '보통', why = '종목 수와 집중도가 중간 수준입니다.';
+  if (n <= 40 && top5 >= 0.5) { fit = '높음'; why = '소수 종목에 집중해 있어 어떤 종목을 왜 담았는지 읽기 쉽습니다.'; }
+  else if (n > 150 || top5 < 0.2) { fit = '낮음'; why = '종목이 많이 흩어져 있어 한 종목의 의미를 해석하기 어렵습니다.'; }
+  return { entries, n, top5, added, dropped, fit, why };
+}
+function openInvestor(id) {
+  const inv = S.invs.find(i => i.id === id); if (!inv) return;
+  const st = invStats(inv);
+  const sr = c => S.split[c] || 1;
+  const top = st.entries.slice(0, 8).map(([c, [sh, val]]) => {
+    const s = S.secs[c], p = inv.prev[c];
+    const stt = status(sh, p ? p[0] : null, !!inv.prevPeriod, sr(c));
+    return `<li><span class="who"><b class="mono">${esc(s.t || '-')}</b><small>${esc(s.n)}</small></span><span class="wt">${(val / inv.total * 100).toFixed(1)}%</span><span class="ch">${chgText(stt)}</span></li>`;
+  }).join('');
+  const tags = inv.tags.map(t => TAGS[t]).filter(Boolean).join(', ');
+  $('#sheet-body').innerHTML = `
+    <p class="sub">${esc(inv.org)}${tags ? ' / ' + esc(tags) : ''}</p>
+    <h3 id="sh-title" class="plain">${esc(inv.name)}</h3>
+    ${inv.stale ? `<p class="alert">최신 공시가 ${esc(inv.period.slice(0, 7))} 기준으로 오래되어 종목 집계에서는 제외됩니다.</p>` : ''}
+    ${inv.bio ? `<p class="bio">${esc(inv.bio)}</p>` : ''}
+    <dl class="facts four">
+      <div><dt>보유 종목</dt><dd>${st.n}개</dd></div>
+      <div><dt>상위 5개 비중</dt><dd>${(st.top5 * 100).toFixed(0)}%</dd></div>
+      <div><dt>총 평가액</dt><dd>${usd(inv.total)}</dd></div>
+      <div><dt>이번 분기 신규 / 전량 매도</dt><dd>${st.added == null ? '-' : st.added + ' / ' + st.dropped}</dd></div>
+    </dl>
+    <h4>13F로 따라 하기: 적합도 <span class="fit fit-${st.fit === '높음' ? 'hi' : st.fit === '낮음' ? 'lo' : 'mid'}">${st.fit}</span></h4>
+    <p class="bio">${esc(st.why)}${inv.tip ? ' ' + esc(inv.tip) : ''}</p>
+    <h4>비중 상위 종목 (공시 기준 ${esc(inv.period)})</h4>
+    <ul class="hl">${top}</ul>
+    <p class="note">13F는 분기 말 보유 내역이 최대 45일 뒤에 공개되고, 미국 상장 주식의 매수 포지션만 포함합니다. 소개는 일반에 알려진 투자 스타일을 요약한 것이며, 성과를 보장하거나 투자를 권하는 내용이 아닙니다.</p>`;
+  showSheet();
+}
 
 /* ---------- 내 종목 ---------- */
 function renderMine() {
@@ -198,15 +254,26 @@ function chgText(st) {
   if (st.k === 'down') return `<b>감소 ${sgn(st.pct)}</b>`;
   return st.split ? '유지 (주식 분할 보정)' : '유지';
 }
+/* 상세 시트 가격 줄: 전일 대비와 분기 말 대비 등락 */
+function pxLine(c, pr) {
+  if (!pr) return '<p class="pxline">주가 데이터가 없습니다.</p>';
+  const d = dayChg(pr);
+  const hs = (S.rowsByC.get(c) || { holders: [] }).holders.find(h => h.inv.prevPeriod);
+  const w = hs && pr.win && pr.win[hs.inv.prevPeriod + '_' + hs.inv.period];
+  const q = w && w.end ? (pr.last / w.end - 1) * 100 : null;
+  return `<p class="pxline">${mdDate(pr.lastDate)} 종가 기준${d != null ? ` / 전일 대비 ${chgTag(d)}` : ''}${q != null ? ` / 분기 말 대비 ${chgTag(q)}` : ''}</p>`;
+}
 function openSheet(c) {
   const s = S.secs[c], r = S.rowsByC.get(c); if (!s || !r) return;
   const pr = s.t ? S.prices[s.t] : null;
   const hs = [...r.holders].sort((a, b) => b.w - a.w);
   const holdersHtml = hs.map(h => {
     let est = '';
-    if ((h.st.k === 'up' || h.st.k === 'new') && h.inv.prevPeriod && pr) {
-      const w = pr.win && pr.win[h.inv.prevPeriod + '_' + h.inv.period];
-      if (w) est = `<span class="est">추정 매수 구간 <b>${px(w.vwap)}</b> (${px(w.lo)} ~ ${px(w.hi)})${pr.last ? ` / 현재가 대비 <b>${sgn((pr.last / w.vwap - 1) * 100, 1)}</b>` : ''}</span>`;
+    if ((h.st.k === 'up' || h.st.k === 'new') && h.inv.prevPeriod) {
+      const w = pr && pr.win && pr.win[h.inv.prevPeriod + '_' + h.inv.period];
+      est = w
+        ? `<span class="est">추정 매수 구간 <b>${px(w.vwap)}</b> (${px(w.lo)} ~ ${px(w.hi)})${pr.last ? ` / 현재가 대비 ${chgTag((pr.last / w.vwap - 1) * 100)}` : ''}</span>`
+        : `<span class="est">추정 매수 구간: 주가 데이터를 구하지 못했습니다</span>`;
     }
     const added = h.prevSh != null && h.st.k === 'up' ? ` (+${qty(h.sh - h.prevSh * (S.split[c] || 1))}주)` : h.st.k === 'new' ? ` (+${qty(h.sh)}주)` : '';
     return `<li><span class="who"><b>${esc(h.inv.name)}</b><small>${esc(h.inv.org)}</small></span><span class="wt">${(h.w * 100).toFixed(1)}%</span>
@@ -220,17 +287,21 @@ function openSheet(c) {
     <dl class="facts">
       <div><dt>보유 투자자</dt><dd>${r.n}명</dd></div>
       <div><dt>매수 / 매도</dt><dd>${r.buy} / ${r.cut}</dd></div>
-      <div><dt>${pr ? '최근 종가' : '합산 금액'}</dt><dd>${pr ? px(pr.last) : usd(r.total)}</dd></div>
+      <div><dt>${pr ? '최근 종가' : '합산 금액'}</dt><dd>${pr ? `<span class="${chgCls(dayChg(pr) || 0)}">${px(pr.last)}</span>` : usd(r.total)}</dd></div>
     </dl>
+    ${pxLine(c, pr)}
     <h4>보유 현황 (포트폴리오 내 비중순)</h4>
+    <p class="hint">추정 매수 구간은 <b>이번 분기에 수량을 늘린(또는 새로 산) 투자자에게만</b> 표시됩니다. 유지하거나 줄인 투자자는 이번 분기에 산 적이 없어 구간이 없습니다.</p>
     <ul class="hl">${holdersHtml || '<li class="empty">선택한 투자자 중 보유자가 없습니다.</li>'}</ul>
     ${soldHtml}
     <p class="note">추정 매수 구간은 직전 분기 말부터 이번 분기 말까지의 거래량 가중 평균가와 최저 최고가입니다. 공시에는 실제 매입가가 없어 참고용 추정치입니다.</p>`;
+  showSheet();
+}
+function showSheet() {
   const sh = $('#sheet'), sc = $('#scrim');
   sh.hidden = false; sc.hidden = false;
   requestAnimationFrame(() => { sh.classList.add('on'); sc.classList.add('on'); });
   sh.scrollTop = 0; $('#sheet-close').focus({ preventScroll: true });
-  S.lastFocus = document.activeElement;
 }
 function closeSheet() {
   const sh = $('#sheet'), sc = $('#scrim');
@@ -260,6 +331,10 @@ function bind() {
   $('#sheet-close').addEventListener('click', closeSheet);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
+  $('#invlist').addEventListener('click', e => {
+    const b = e.target.closest('.info'); if (!b) return;
+    e.preventDefault(); openInvestor(b.dataset.info);
+  });
   $('#invlist').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
     e.target.checked ? S.sel.add(id) : S.sel.delete(id);
