@@ -260,3 +260,27 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- 종목 차트 ---------- */
+.chart { margin: 16px 0 6px; }
+.range { display: flex; border: 1px solid var(--rule); }
+.range button { flex: 1; min-height: 38px; padding: 0 2px; font: 12px/1 var(--f-mono); background: transparent; color: var(--mute); border: 0; border-right: 1px solid var(--rule); border-radius: 0; cursor: pointer; }
+.range button:last-child { border-right: 0; }
+.range button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.range button:disabled { opacity: .35; cursor: default; }
+.chead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 12px 0 2px; font-family: var(--f-mono); }
+.chead .cpx { font-size: 22px; font-weight: 600; }
+.chead .cchg { font-size: 13px; }
+.chead .ctime { font-size: 12px; color: var(--mute); margin-left: auto; }
+.cwrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.cwrap .cl { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.cwrap svg.up .cl { stroke: var(--up); } .cwrap svg.dn .cl { stroke: var(--dn); }
+.cwrap svg.up .cdot { fill: var(--up); } .cwrap svg.dn .cdot { fill: var(--dn); }
+.cwrap .cg { stroke: var(--rule); stroke-width: 1; }
+.cwrap .cref { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 2 4; opacity: .7; }
+.cwrap .cx { stroke: var(--mute); stroke-width: 1; }
+.cwrap .ct { font: 10.5px var(--f-mono); fill: var(--mute); }
+.cwrap .cband { fill: var(--accent); opacity: .14; }
+.cwrap .cvw { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.cmsg { color: var(--mute); text-align: center; padding: 44px 0; font-size: 13px; margin: 0; }
+.cnote { font-size: 12px; color: var(--mute); line-height: 1.5; margin: 4px 0 0; }

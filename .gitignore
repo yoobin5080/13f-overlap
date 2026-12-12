@@ -3,3 +3,5 @@ __pycache__/
 data/prices.json
 .env
 data/holdings.json
+docs/data/charts/
+docs/data/charts_tmp/

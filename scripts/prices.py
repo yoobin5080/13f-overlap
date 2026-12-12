@@ -9,41 +9,31 @@ data/holdings.json 을 읽어 다음을 data/prices.json 으로 저장한다.
 추정치일 뿐이며 실제 매입가와 다르다.
 """
 import json
+import sys
 import time
-import urllib.error
-import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I 로 실행해도 같은 폴더 모듈을 읽도록
+import yahoo  # 같은 폴더의 공통 도우미
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-UA = "13f-tracker personal-use"  # 개인정보를 담지 않는 일반 이름
 
 
 def d2ts(s):
     return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())
 
 
-def fetch_chart(ticker, p1, p2):
-    sym = ticker.replace("/", "-")
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
-        f"?period1={p1}&period2={p2}&interval=1d"
-    )
-    for i in range(3):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                res = json.load(r)["chart"]["result"]
-            return res[0] if res else None
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
-            time.sleep(3 * (i + 1))
-        except Exception:
-            time.sleep(3)
-    return None
+def fetch_chart(ticker, name, p1, p2, symcache):
+    """티커가 Yahoo에서 안 열리면 yahoo.resolve()로 대체 티커를 찾아 다시 시도한다."""
+    sym = symcache.get(ticker) or ticker.replace("/", "-")
+    res = yahoo.chart(sym, interval="1d", p1=p1, p2=p2)
+    if res:
+        return res
+    alt = yahoo.resolve(ticker, name, symcache)
+    return yahoo.chart(alt, interval="1d", p1=p1, p2=p2) if alt else None
 
 
 def main():
@@ -72,9 +62,10 @@ def main():
     p2 = int(datetime.now(timezone.utc).timestamp()) + 86400
 
     out, miss = {}, 0
+    symcache = yahoo.load_cache()
     for n, c in enumerate(want, 1):
         t = sec[c]["t"]
-        res = fetch_chart(t, p1, p2)
+        res = fetch_chart(t, sec[c].get("n"), p1, p2, symcache)
         time.sleep(0.25)
         if not res or not res.get("timestamp"):
             miss += 1
@@ -114,6 +105,7 @@ def main():
     if len(out) < 0.5 * len(want):  # 안전장치: 절반 넘게 실패하면 기존 주가 파일을 유지
         raise SystemExit(f"주가 수집 실패가 많아 중단합니다 ({len(out)}/{len(want)}개). 기존 데이터는 유지됩니다.")
 
+    yahoo.save_cache(symcache)
     (DATA.parent / "docs" / "data" / "prices.json").write_text(
         json.dumps(
             {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "prices": out},

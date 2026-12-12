@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -42,14 +42,32 @@ jobs:
         continue-on-error: true   # Yahoo가 막혀도 13F 갱신은 반영한다
         run: python -I scripts/prices.py
 
+      - name: 차트 수집
+        continue-on-error: true   # 실패하면 앱이 "차트 데이터가 없습니다"로 표시한다
+        run: python -I scripts/charts.py
+
       - name: 변경 사항 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data data/ticker_cache.json
+          git add docs/data data/ticker_cache.json data/symbol_cache.json
           if git diff --staged --quiet; then
             echo "변경 없음"
           else
             git commit -m "데이터 갱신"
             git push
           fi
+
+      # 차트 파일은 매일 통째로 바뀌어 저장소 기록이 불어나므로, 기록을 남기지 않는 별도 브랜치에 덮어쓴다.
+      - name: 차트 데이터 게시
+        run: |
+          if [ ! -d docs/data/charts ]; then echo "차트 없음, 건너뜀"; exit 0; fi
+          rm -rf "$RUNNER_TEMP/cd" && mkdir -p "$RUNNER_TEMP/cd/charts"
+          cp -r docs/data/charts/. "$RUNNER_TEMP/cd/charts/"
+          cd "$RUNNER_TEMP/cd"
+          git init -q -b chart-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "차트 데이터"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" chart-data

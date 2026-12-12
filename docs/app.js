@@ -263,6 +263,115 @@ function pxLine(c, pr) {
   const q = w && w.end ? (pr.last / w.end - 1) * 100 : null;
   return `<p class="pxline">${mdDate(pr.lastDate)} 종가 기준${d != null ? ` / 전일 대비 ${chgTag(d)}` : ''}${q != null ? ` / 분기 말 대비 ${chgTag(q)}` : ''}</p>`;
 }
+/* ---------- 종목 차트 (SVG 직접 그림, 외부 라이브러리 없음) ---------- */
+/* 차트 파일은 매일 통째로 바뀌어 저장소 기록이 불어나므로 별도 브랜치에 두고 거기서 읽는다. 내 PC에서 열 때는 로컬 파일을 쓴다. */
+const CHART_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  ? 'data/charts/'
+  : 'https://raw.githubusercontent.com/yoobin5080/13f-overlap/chart-data/charts/';
+const RANGES = [['1d', '1일'], ['1w', '1주일'], ['1m', '1개월'], ['3m', '3개월'], ['1y', '1년'], ['3y', '3년']];
+const shardCache = {};
+function loadShard(t) {
+  const k = /^[A-Za-z]/.test(t) ? t[0].toUpperCase() : '_';
+  return shardCache[k] || (shardCache[k] = fetch(CHART_BASE + k + '.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(() => { delete shardCache[k]; return null; }));
+}
+function pickSeries(rec, per) {
+  const src = per === '1d' ? rec.d1 : per === '1w' ? rec.w1 : per === '3y' ? rec.y3 : rec.y1;
+  if (!src) return null;
+  let T = [src.t0]; for (const d of src.dt) T.push(T[T.length - 1] + d);
+  let C = src.c;
+  const days = { '1m': 31, '3m': 92 }[per];
+  if (days) {
+    const cut = T[T.length - 1] - days * 86400, i = T.findIndex(x => x >= cut);
+    T = T.slice(i); C = C.slice(i);
+  }
+  return T.length > 1 ? { T, C } : null;
+}
+const tFmt = {};
+function fmtTime(ts, per) {
+  const o = per === '1d' ? { hour: '2-digit', minute: '2-digit', hour12: false }
+    : per === '1w' ? { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }
+    : (per === '1y' || per === '3y') ? { year: '2-digit', month: 'numeric', day: 'numeric' }
+    : { month: 'numeric', day: 'numeric' };
+  return (tFmt[per] || (tFmt[per] = new Intl.DateTimeFormat('ko-KR', { timeZone: 'America/New_York', ...o }))).format(ts * 1000);
+}
+function chartHtml() {
+  return `<section class="chart" id="chart" aria-label="주가 차트">
+    <div class="range" role="group" aria-label="기간">${RANGES.map(([k, l]) => `<button type="button" data-per="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+    <div class="chead"><b class="cpx"></b><span class="cchg"></span><span class="ctime"></span></div>
+    <div class="cbody"><p class="cmsg">차트를 불러오는 중입니다.</p></div>
+    <p class="cnote" hidden></p>
+  </section>`;
+}
+async function initChart(t, bands) {
+  const box = $('#chart'); if (!box) return;
+  box.dataset.t = t; box._bands = bands;
+  const sh = await loadShard(t);
+  if (!document.body.contains(box) || box.dataset.t !== t) return; /* 그 사이 다른 종목을 열었으면 버린다 */
+  const rec = sh && sh[t];
+  if (!rec) { $('.cbody', box).innerHTML = '<p class="cmsg">차트 데이터가 없습니다.</p>'; $('.range', box).hidden = true; $('.chead', box).hidden = true; return; }
+  box._rec = rec;
+  const ok = RANGES.filter(([k]) => pickSeries(rec, k));
+  $$('.range button', box).forEach(b => { b.disabled = !ok.some(([k]) => k === b.dataset.per); });
+  $('.range', box).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) paintChart(box, b.dataset.per); });
+  paintChart(box, ok.some(([k]) => k === '1y') ? '1y' : (ok[0] || [])[0]);
+}
+function paintChart(box, per) {
+  const se = per && pickSeries(box._rec, per); if (!se) return;
+  box._per = per;
+  $$('.range button', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === per)));
+  const { T, C } = se, n = C.length;
+  const W = 640, H = 240, pl = 6, pr = 58, pt = 12, pb = 24, pw = W - pl - pr, ph = H - pt - pb;
+  let lo = Math.min(...C), hi = Math.max(...C);
+  const pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
+  const X = i => pl + pw * (i / (n - 1)), Y = v => pt + ph * (1 - (v - lo) / (hi - lo));
+  const first = per === '1d' && box._prev ? box._prev : C[0], last = C[n - 1], cls = last >= first ? 'up' : 'dn'; /* 1일은 전일 종가 기준 */
+  const idxAt = ts => { const i = T.findIndex(x => x >= ts); return i < 0 ? n - 1 : i; };
+  /* 대가들이 늘린 분기의 가격 범위(띠)와 거래량 가중 평균가(점선). 일봉 이상 구간에서만 그린다 */
+  let bandSvg = '', shown = false;
+  if (per === '3m' || per === '1y' || per === '3y') {
+    for (const key of box._bands || []) {
+      const [a, b] = key.split('_'), w = box._bands_w && box._bands_w[key];
+      if (!w) continue;
+      const ta = Date.parse(a + 'T21:00:00Z') / 1000, tb = Date.parse(b + 'T21:00:00Z') / 1000;
+      if (tb < T[0] || ta > T[n - 1]) continue;
+      const i0 = ta <= T[0] ? 0 : idxAt(ta), i1 = tb >= T[n - 1] ? n - 1 : idxAt(tb);
+      const y1 = Y(Math.min(hi, w.hi)), y2 = Y(Math.max(lo, w.lo));
+      bandSvg += `<rect class="cband" x="${X(i0).toFixed(1)}" y="${y1.toFixed(1)}" width="${(X(i1) - X(i0)).toFixed(1)}" height="${Math.max(2, y2 - y1).toFixed(1)}"/>`
+        + (w.vwap >= lo && w.vwap <= hi ? `<line class="cvw" x1="${X(i0).toFixed(1)}" x2="${X(i1).toFixed(1)}" y1="${Y(w.vwap).toFixed(1)}" y2="${Y(w.vwap).toFixed(1)}"/>` : '');
+      shown = true;
+    }
+  }
+  const grid = [0, 1, 2, 3].map(k => { const v = lo + (hi - lo) * (k / 3), y = Y(v).toFixed(1);
+    return `<line class="cg" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="ct" x="${W - pr + 6}" y="${+y + 4}">${v >= 100 ? v.toFixed(0) : v.toFixed(2)}</text>`; }).join('');
+  const xl = [[0, 'start'], [Math.round((n - 1) / 2), 'middle'], [n - 1, 'end']].map(([i, a]) =>
+    `<text class="ct" text-anchor="${a}" x="${X(i).toFixed(1)}" y="${H - 6}">${fmtTime(T[i], per)}</text>`).join('');
+  const d = C.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  $('.cbody', box).innerHTML = `<div class="cwrap"><svg viewBox="0 0 ${W} ${H}" class="${cls}" role="img" aria-label="${per} 주가 차트">
+    ${grid}${bandSvg}<line class="cref" x1="${pl}" x2="${W - pr}" y1="${Y(first).toFixed(1)}" y2="${Y(first).toFixed(1)}"/>
+    <path class="cl" d="${d}"/>${xl}<line class="cx" y1="${pt}" y2="${H - pb}" hidden/><circle class="cdot" r="4" hidden/></svg></div>`;
+  const note = $('.cnote', box);
+  note.hidden = !shown;
+  note.textContent = shown ? '주황 띠는 대가들이 지분을 늘린 분기의 가격 범위, 점선은 그 분기의 거래량 가중 평균가입니다. 시각은 미국 동부 기준입니다.' : '';
+  const show = i => {
+    $('.cpx', box).textContent = px(C[i]);
+    $('.cchg', box).innerHTML = chgTag((C[i] / first - 1) * 100);
+    $('.ctime', box).textContent = fmtTime(T[i], per) + (i === n - 1 ? ' 마지막' : '');
+  };
+  show(n - 1);
+  const svg = $('svg', box), cx = $('.cx', svg), dot = $('.cdot', svg);
+  const move = e => {
+    const r = svg.getBoundingClientRect(), ux = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((ux - pl) / pw * (n - 1))));
+    cx.setAttribute('x1', X(i)); cx.setAttribute('x2', X(i)); cx.hidden = false;
+    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(C[i])); dot.hidden = false;
+    show(i);
+  };
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { cx.hidden = true; dot.hidden = true; show(n - 1); });
+}
 function openSheet(c) {
   const s = S.secs[c], r = S.rowsByC.get(c); if (!s || !r) return;
   const pr = s.t ? S.prices[s.t] : null;
@@ -290,12 +399,18 @@ function openSheet(c) {
       <div><dt>${pr ? '최근 종가' : '합산 금액'}</dt><dd>${pr ? `<span class="${chgCls(dayChg(pr) || 0)}">${px(pr.last)}</span>` : usd(r.total)}</dd></div>
     </dl>
     ${pxLine(c, pr)}
+    ${s.t ? chartHtml() : ''}
     <h4>보유 현황 (포트폴리오 내 비중순)</h4>
     <p class="hint">추정 매수 구간은 <b>이번 분기에 수량을 늘린(또는 새로 산) 투자자에게만</b> 표시됩니다. 유지하거나 줄인 투자자는 이번 분기에 산 적이 없어 구간이 없습니다.</p>
     <ul class="hl">${holdersHtml || '<li class="empty">선택한 투자자 중 보유자가 없습니다.</li>'}</ul>
     ${soldHtml}
     <p class="note">추정 매수 구간은 직전 분기 말부터 이번 분기 말까지의 거래량 가중 평균가와 최저 최고가입니다. 공시에는 실제 매입가가 없어 참고용 추정치입니다.</p>`;
   showSheet();
+  if (s.t) {
+    const keys = [...new Set(hs.filter(h => (h.st.k === 'up' || h.st.k === 'new') && h.inv.prevPeriod).map(h => h.inv.prevPeriod + '_' + h.inv.period))];
+    const box = $('#chart'); if (box) { box._bands_w = pr && pr.win; box._prev = pr && pr.prev; }
+    initChart(s.t, keys);
+  }
 }
 function showSheet() {
   const sh = $('#sheet'), sc = $('#scrim');
