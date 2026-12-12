@@ -75,7 +75,9 @@ def main():
     key = lambda s: " ".join(s.split()).lower()
     sic_ko = {key(k): v for k, v in load(DATA / "sic_ko.json", {}).items()}
     sic_ko = type("M", (dict,), {"get": lambda self, k, d=None: dict.get(self, key(k), d), "__contains__": lambda self, k: dict.__contains__(self, key(k))})(sic_ko)
-    desc = load(DATA / "company_desc.json", {})
+    desc = {}
+    for p in sorted(DATA.glob("company_desc*.json")):  # company_desc.json, company_desc_2.json ... 를 모두 합친다
+        desc.update(load(p, {}))
     out = {}
     for t in tickers:
         rec = {}
