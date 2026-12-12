@@ -85,3 +85,8 @@
 - 데이터: scripts/charts.py 가 Yahoo에서 받아 docs/data/charts 에 저장, 워크플로가 기록이 쌓이지 않는 chart-data 브랜치에 덮어쓴다. 앱은 이 브랜치에서 읽는다.
 - Yahoo에서 안 열리는 티커는 scripts/yahoo.py 의 resolve() 로 티커 정리와 이름 검색을 거쳐 복구한다. 그래도 없으면 인수합병 등으로 상장폐지된 종목이라 데이터가 없다고 표시한다.
 
+
+## 종목 설명
+- 상세 시트에 한 줄 설명과 업종 표시. 업종은 SEC SIC 분류를 한국어로 옮긴 것(data/sic_ko.json), 한 줄 설명은 보유자 3명 이상 종목에 직접 작성(data/company_desc.json).
+- scripts/companies.py 가 SEC에서 업종을 받아 docs/data/companies.json 을 만든다. 자동 갱신 워크플로에 포함.
+

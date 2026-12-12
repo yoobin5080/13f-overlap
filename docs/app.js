@@ -27,7 +27,7 @@ const PAGE = 60;
 
 /* ---------- 상태 ---------- */
 const S = {
-  invs: [], secs: {}, prices: {}, sel: new Set(), tagsOn: new Set(), generated: '',
+  invs: [], secs: {}, prices: {}, co: {}, sel: new Set(), tagsOn: new Set(), generated: '',
   mine: LS.get('mine', []),
   f: Object.assign({ nasdaq: false, notMine: false, min: 2, sort: 'n', q: '' }, LS.get('f', {})),
   invQ: '', shown: PAGE, rowsByC: new Map(), tickerIdx: new Map(),
@@ -263,6 +263,12 @@ function pxLine(c, pr) {
   const q = w && w.end ? (pr.last / w.end - 1) * 100 : null;
   return `<p class="pxline">${mdDate(pr.lastDate)} 종가 기준${d != null ? ` / 전일 대비 ${chgTag(d)}` : ''}${q != null ? ` / 분기 말 대비 ${chgTag(q)}` : ''}</p>`;
 }
+/* 종목 설명: 직접 쓴 한 줄 설명이 있으면 그것을, 없으면 SEC 업종만 보여 준다 */
+function companyHtml(t) {
+  const c = t && S.co && S.co[t]; if (!c) return '';
+  return `<div class="co">${c.d ? `<p class="cod">${esc(c.d)}</p>` : ''}${c.i ? `<p class="coi"><span>업종</span> ${esc(c.i)}</p>` : ''}</div>`;
+}
+
 /* ---------- 종목 차트 (SVG 직접 그림, 외부 라이브러리 없음) ---------- */
 /* 차트 파일은 매일 통째로 바뀌어 저장소 기록이 불어나므로 별도 브랜치에 두고 거기서 읽는다. 내 PC에서 열 때는 로컬 파일을 쓴다. */
 const CHART_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
@@ -408,6 +414,7 @@ function openSheet(c) {
     <p class="sub">${esc(s.x === 'NASDAQ' ? 'NASDAQ' : '미국 상장')}${isMine(c) ? ' / 내 보유 종목' : ''}</p>
     <h3 id="sh-title">${esc(s.t || '티커 없음')}</h3>
     <p class="sub">${esc(s.n)}</p>
+    ${companyHtml(s.t)}
     <dl class="facts">
       <div><dt>보유 투자자</dt><dd>${r.n}명</dd></div>
       <div><dt>매수 / 매도</dt><dd>${r.buy} / ${r.cut}</dd></div>
@@ -504,11 +511,12 @@ function bind() {
 async function load() {
   $('#rows').innerHTML = '<li class="skel"></li>'.repeat(7);
   try {
-    const [h, p] = await Promise.all([
+    const [h, p, co] = await Promise.all([
       fetch('data/holdings.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { prices: {} }).catch(() => ({ prices: {} })),
+      fetch('data/companies.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})), /* 종목 설명은 없어도 앱은 동작한다 */
     ]);
-    S.secs = h.securities; S.prices = p.prices || {}; S.generated = h.generated;
+    S.secs = h.securities; S.prices = p.prices || {}; S.generated = h.generated; S.co = co || {};
     S.invs = h.investors.map(i => ({ ...i, total: Object.values(i.holdings).reduce((a, v) => a + v[1], 0) || 1 }));
     detectSplits();
     for (const [c, s] of Object.entries(S.secs)) if (s.t && !S.tickerIdx.has(norm(s.t))) S.tickerIdx.set(norm(s.t), c);

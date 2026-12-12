@@ -42,6 +42,12 @@ jobs:
         continue-on-error: true   # Yahoo가 막혀도 13F 갱신은 반영한다
         run: python -I scripts/prices.py
 
+      - name: 종목 설명 갱신
+        continue-on-error: true   # 실패해도 설명만 빠질 뿐 나머지는 반영한다
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -I scripts/companies.py
+
       - name: 차트 수집
         continue-on-error: true   # 실패하면 앱이 "차트 데이터가 없습니다"로 표시한다
         run: python -I scripts/charts.py
@@ -50,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data data/ticker_cache.json data/symbol_cache.json
+          git add docs/data data/ticker_cache.json data/symbol_cache.json data/company_cache.json
           if git diff --staged --quiet; then
             echo "변경 없음"
           else

@@ -1,0 +1,3539 @@
+{
+"04X": {
+"sic": ""
+},
+"7XP": {
+"sic": ""
+},
+"A": {
+"sic": "Laboratory Analytical Instruments"
+},
+"AA": {
+"sic": "Primary Production of  Aluminum"
+},
+"AAL": {
+"sic": "Air Transportation, Scheduled"
+},
+"AAOI": {
+"sic": "Semiconductors & Related Devices"
+},
+"AAON": {
+"sic": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip"
+},
+"AAP": {
+"sic": "Retail-Auto & Home Supply Stores"
+},
+"AAPL": {
+"sic": "Electronic Computers"
+},
+"ABCL": {
+"sic": "Pharmaceutical Preparations"
+},
+"ABG": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"ABNB": {
+"sic": "Services-To Dwellings & Other Buildings"
+},
+"ABSI": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"ABT": {
+"sic": "Pharmaceutical Preparations"
+},
+"ACA*": {
+"sic": ""
+},
+"ACCV": {
+"sic": "Electrical Industrial Apparatus"
+},
+"ACGL": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"ACHR": {
+"sic": "Aircraft"
+},
+"ACI": {
+"sic": "Retail-Grocery Stores"
+},
+"ACMR": {
+"sic": "Special Industry Machinery, NEC"
+},
+"ADBE": {
+"sic": "Services-Prepackaged Software"
+},
+"ADEA": {
+"sic": "Cable & Other Pay Television Services"
+},
+"ADIG": {
+"sic": "Wholesale-Hardware"
+},
+"ADM": {
+"sic": "Fats & Oils"
+},
+"ADMA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"ADNT": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"ADP": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"ADPT": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"ADSK": {
+"sic": "Services-Prepackaged Software"
+},
+"ADT": {
+"sic": "Services-Detective, Guard & Armored Car Services"
+},
+"AEE": {
+"sic": "Electric & Other Services Combined"
+},
+"AEHR": {
+"sic": "Instruments For Meas & Testing of  Electricity & Elec Signals"
+},
+"AEIS": {
+"sic": "Electronic Components, NEC"
+},
+"AEM": {
+"sic": "Gold and Silver Ores"
+},
+"AEP": {
+"sic": "Electric Services"
+},
+"AER": {
+"sic": "Services-Equipment Rental & Leasing, NEC"
+},
+"AES*": {
+"sic": "Cogeneration Services & Small Power Producers"
+},
+"AFG": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"AFRM": {
+"sic": "Personal Credit Institutions"
+},
+"AGI": {
+"sic": "Gold and Silver Ores"
+},
+"AGIO": {
+"sic": "Pharmaceutical Preparations"
+},
+"AGLT": {
+"sic": "General Industrial Machinery & Equipment, NEC"
+},
+"AGO": {
+"sic": "Surety Insurance"
+},
+"AGX": {
+"sic": "Construction - Special Trade Contractors"
+},
+"AIG": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"AIN": {
+"sic": "Broadwoven Fabric Mills, Man Made Fiber & Silk"
+},
+"AIR": {
+"sic": "Aircraft & Parts"
+},
+"AIZ": {
+"sic": "Insurance Carriers, NEC"
+},
+"AKTS": {
+"sic": "Pharmaceutical Preparations"
+},
+"ALAB": {
+"sic": "Semiconductors & Related Devices"
+},
+"ALGM": {
+"sic": "Semiconductors & Related Devices"
+},
+"ALGN": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"ALGT": {
+"sic": "Air Transportation, Scheduled"
+},
+"ALH": {
+"sic": "Refrigeration & Service Industry Machinery"
+},
+"ALLE": {
+"sic": "Services-Detective, Guard & Armored Car Services"
+},
+"ALLY": {
+"sic": "State Commercial Banks"
+},
+"ALNT": {
+"sic": "Instruments For Meas & Testing of  Electricity & Elec Signals"
+},
+"ALOY": {
+"sic": "Metal Mining"
+},
+"ALSN": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"ALV": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"AMAT": {
+"sic": "Semiconductors & Related Devices"
+},
+"AMD": {
+"sic": "Semiconductors & Related Devices"
+},
+"AMGN": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"AMN": {
+"sic": "Services-Help Supply Services"
+},
+"AMP": {
+"sic": "Investment Advice"
+},
+"AMR": {
+"sic": "Bituminous Coal & Lignite Surface Mining"
+},
+"AMT": {
+"sic": "Real Estate Investment Trusts"
+},
+"AMTM": {
+"sic": "Services-Business Services, NEC"
+},
+"AMZN": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"AN": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"ANDG": {
+"sic": "Services-Business Services, NEC"
+},
+"ANET": {
+"sic": "Computer Communications Equipment"
+},
+"AON": {
+"sic": "Insurance Agents, Brokers & Service"
+},
+"AOS": {
+"sic": "Household Appliances"
+},
+"APA": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"APD": {
+"sic": "Industrial Inorganic Chemicals"
+},
+"APG": {
+"sic": "Services-To Dwellings & Other Buildings"
+},
+"APLD": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"APO": {
+"sic": "Investment Advice"
+},
+"APP": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"APPF": {
+"sic": "Services-Prepackaged Software"
+},
+"APTV": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"ARCT": {
+"sic": "Pharmaceutical Preparations"
+},
+"ARE": {
+"sic": "Real Estate Investment Trusts"
+},
+"ARES": {
+"sic": "Investment Advice"
+},
+"ARGX": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"ARKY": {
+"sic": ""
+},
+"ARLP": {
+"sic": "Bituminous Coal & Lignite Surface Mining"
+},
+"ARM": {
+"sic": "Semiconductors & Related Devices"
+},
+"AROC": {
+"sic": "Natural Gas Transmission"
+},
+"ARW": {
+"sic": "Wholesale-Electronic Parts & Equipment, NEC"
+},
+"AS": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"ASB": {
+"sic": "State Commercial Banks"
+},
+"ASH": {
+"sic": "Wholesale-Chemicals & Allied Products"
+},
+"ASML": {
+"sic": "Special Industry Machinery, NEC"
+},
+"ASND": {
+"sic": "Pharmaceutical Preparations"
+},
+"ASX": {
+"sic": "Semiconductors & Related Devices"
+},
+"ATI": {
+"sic": "Steel Pipe & Tubes"
+},
+"ATKR*": {
+"sic": ""
+},
+"AUR": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"AVA": {
+"sic": "Electric & Other Services Combined"
+},
+"AVAV": {
+"sic": "Aircraft"
+},
+"AVGO": {
+"sic": "Semiconductors & Related Devices"
+},
+"AVR": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"AVTR": {
+"sic": "Laboratory Analytical Instruments"
+},
+"AXON": {
+"sic": "Ordnance & Accessories, (No Vehicles/Guided Missiles)"
+},
+"AXP": {
+"sic": "Finance Services"
+},
+"AXSM": {
+"sic": "Pharmaceutical Preparations"
+},
+"AXTA": {
+"sic": "Paints, Varnishes, Lacquers, Enamels & Allied Prods"
+},
+"AXTI": {
+"sic": "Semiconductors & Related Devices"
+},
+"AYI": {
+"sic": "Electric Lighting & Wiring Equipment"
+},
+"AZN": {
+"sic": "Pharmaceutical Preparations"
+},
+"AZO": {
+"sic": "Retail-Auto & Home Supply Stores"
+},
+"AZUL": {
+"sic": "Air Transportation, Scheduled"
+},
+"AZZ": {
+"sic": "Coating, Engraving & Allied Services"
+},
+"B": {
+"sic": "Gold and Silver Ores"
+},
+"BA": {
+"sic": "Aircraft"
+},
+"BABA": {
+"sic": "Services-Business Services, NEC"
+},
+"BAC": {
+"sic": "National Commercial Banks"
+},
+"BAH": {
+"sic": "Services-Management Consulting Services"
+},
+"BALL": {
+"sic": "Metal Cans"
+},
+"BAX": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"BB": {
+"sic": "Services-Prepackaged Software"
+},
+"BBIO": {
+"sic": "Pharmaceutical Preparations"
+},
+"BBWI": {
+"sic": "Retail-Retail Stores, NEC"
+},
+"BCBP": {
+"sic": "Savings Institution, Federally Chartered"
+},
+"BCE": {
+"sic": "Telephone Communications (No Radiotelephone)"
+},
+"BCO": {
+"sic": "Arrangement of  Transportation of  Freight & Cargo"
+},
+"BCPC": {
+"sic": "Chemicals & Allied Products"
+},
+"BCRX": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"BCS": {
+"sic": "Commercial Banks, NEC"
+},
+"BE": {
+"sic": "Electrical Industrial Apparatus"
+},
+"BEAM": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"BELFB": {
+"sic": "Electronic Coils, Transformers & Other Inductors"
+},
+"BEN": {
+"sic": "Investment Advice"
+},
+"BETA": {
+"sic": "Aircraft"
+},
+"BFH": {
+"sic": "Personal Credit Institutions"
+},
+"BFLY": {
+"sic": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus"
+},
+"BGC": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"BHC": {
+"sic": "Pharmaceutical Preparations"
+},
+"BHP": {
+"sic": "Metal Mining"
+},
+"BHVN": {
+"sic": "Pharmaceutical Preparations"
+},
+"BIDU": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"BIIB": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"BILL": {
+"sic": "Services-Prepackaged Software"
+},
+"BIO": {
+"sic": "Laboratory Analytical Instruments"
+},
+"BJ": {
+"sic": "Retail-Variety Stores"
+},
+"BKD": {
+"sic": "Services-Nursing & Personal Care Facilities"
+},
+"BKNG": {
+"sic": "Transportation Services"
+},
+"BKR": {
+"sic": "Oil & Gas Field Machinery & Equipment"
+},
+"BLCO": {
+"sic": "Ophthalmic Goods"
+},
+"BLDR": {
+"sic": "Retail-Lumber & Other Building Materials Dealers"
+},
+"BLFS": {
+"sic": ""
+},
+"BLK": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"BLLN": {
+"sic": "Services-Medical Laboratories"
+},
+"BLSH": {
+"sic": "Finance Services"
+},
+"BLZE": {
+"sic": "Services-Prepackaged Software"
+},
+"BMNR": {
+"sic": "Finance Services"
+},
+"BMY": {
+"sic": "Pharmaceutical Preparations"
+},
+"BNS": {
+"sic": "State Commercial Banks"
+},
+"BNY": {
+"sic": "State Commercial Banks"
+},
+"BP": {
+"sic": "Petroleum Refining"
+},
+"BR": {
+"sic": "Services-Business Services, NEC"
+},
+"BRK/A": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"BRK/B": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"BRKR": {
+"sic": "Laboratory Analytical Instruments"
+},
+"BROS": {
+"sic": "Retail-Eating & Drinking Places"
+},
+"BSM": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"BSP": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"BSX": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"BTE": {
+"sic": "Drilling Oil & Gas Wells"
+},
+"BTG": {
+"sic": "Gold and Silver Ores"
+},
+"BTI": {
+"sic": "Cigarettes"
+},
+"BTSG": {
+"sic": "Services-Home Health Care Services"
+},
+"BTU": {
+"sic": "Bituminous Coal & Lignite Surface Mining"
+},
+"BUD": {
+"sic": "Malt Beverages"
+},
+"BURL": {
+"sic": "Retail-Department Stores"
+},
+"BWA": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"BWAY": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"BWIN": {
+"sic": "Insurance Agents, Brokers & Service"
+},
+"BWLP": {
+"sic": "Transportation Services"
+},
+"BWXT": {
+"sic": "Engines & Turbines"
+},
+"BXMT": {
+"sic": "Real Estate Investment Trusts"
+},
+"BYD": {
+"sic": "Hotels & Motels"
+},
+"BZHGBP": {
+"sic": ""
+},
+"C": {
+"sic": "National Commercial Banks"
+},
+"CACC": {
+"sic": "Personal Credit Institutions"
+},
+"CAG": {
+"sic": "Food and Kindred Products"
+},
+"CAH": {
+"sic": "Wholesale-Drugs, Proprietaries & Druggists' Sundries"
+},
+"CAKE": {
+"sic": "Retail-Eating  Places"
+},
+"CALX": {
+"sic": "Communications Services, NEC"
+},
+"CALY": {
+"sic": "Sporting & Athletic Goods, NEC"
+},
+"CAMT": {
+"sic": "Optical Instruments & Lenses"
+},
+"CAR": {
+"sic": "Services-Auto Rental & Leasing (No Drivers)"
+},
+"CARG": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"CARR": {
+"sic": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip"
+},
+"CART": {
+"sic": "Services-Business Services, NEC"
+},
+"CASY": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"CAT": {
+"sic": "Construction Machinery & Equip"
+},
+"CAVA": {
+"sic": "Retail-Eating  Places"
+},
+"CB": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"CBIO": {
+"sic": "Pharmaceutical Preparations"
+},
+"CBOE": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"CBRE": {
+"sic": "Real Estate"
+},
+"CBRS": {
+"sic": "Semiconductors & Related Devices"
+},
+"CBSH": {
+"sic": "State Commercial Banks"
+},
+"CC": {
+"sic": "Chemicals & Allied Products"
+},
+"CCC": {
+"sic": "Services-Prepackaged Software"
+},
+"CCJ": {
+"sic": "Miscellaneous Metal Ores"
+},
+"CCK": {
+"sic": "Metal Cans"
+},
+"CCL": {
+"sic": "Water Transportation"
+},
+"CCOGBP": {
+"sic": ""
+},
+"CDNS": {
+"sic": "Services-Prepackaged Software"
+},
+"CDW": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"CEG": {
+"sic": "Electric Services"
+},
+"CELH": {
+"sic": "Bottled & Canned Soft Drinks & Carbonated Waters"
+},
+"CENX": {
+"sic": "Primary Production of  Aluminum"
+},
+"CERS": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"CF": {
+"sic": "Agricultural Chemicals"
+},
+"CFG": {
+"sic": "State Commercial Banks"
+},
+"CG": {
+"sic": "Investment Advice"
+},
+"CGEN": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"CGNT": {
+"sic": "Services-Prepackaged Software"
+},
+"CGNX": {
+"sic": "Industrial Instruments For Measurement, Display, and Control"
+},
+"CHD": {
+"sic": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics"
+},
+"CHE": {
+"sic": "Services-Home Health Care Services"
+},
+"CHRD": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"CHRW": {
+"sic": "Arrangement of  Transportation of  Freight & Cargo"
+},
+"CHTR": {
+"sic": "Cable & Other Pay Television Services"
+},
+"CI": {
+"sic": "Hospital & Medical Service Plans"
+},
+"CIEN": {
+"sic": "Telephone & Telegraph Apparatus"
+},
+"CIFR": {
+"sic": "Finance Services"
+},
+"CINF": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"CLF": {
+"sic": "Metal Mining"
+},
+"CLH": {
+"sic": "Hazardous Waste Management"
+},
+"CLS": {
+"sic": "Printed Circuit Boards"
+},
+"CLSK": {
+"sic": "Finance Services"
+},
+"CLX": {
+"sic": "Specialty Cleaning, Polishing and Sanitation Preparations"
+},
+"CMCSA": {
+"sic": "Cable & Other Pay Television Services"
+},
+"CME": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"CMG": {
+"sic": "Retail-Eating  Places"
+},
+"CMI": {
+"sic": "Engines & Turbines"
+},
+"CMPS": {
+"sic": "Pharmaceutical Preparations"
+},
+"CNC": {
+"sic": "Hospital & Medical Service Plans"
+},
+"CNH": {
+"sic": "Construction Machinery & Equip"
+},
+"CNI": {
+"sic": "Railroads, Line-Haul Operating"
+},
+"CNK": {
+"sic": "Services-Motion Picture Theaters"
+},
+"CNM": {
+"sic": "Wholesale-Durable Goods, NEC"
+},
+"CNO": {
+"sic": "Accident & Health Insurance"
+},
+"CNQ": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"CNR": {
+"sic": "Silver Ores"
+},
+"CNX": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"COCO": {
+"sic": "Beverages"
+},
+"CODI": {
+"sic": "Household Furniture"
+},
+"COF": {
+"sic": "National Commercial Banks"
+},
+"COGT": {
+"sic": "Pharmaceutical Preparations"
+},
+"COIN": {
+"sic": "Finance Services"
+},
+"COKE": {
+"sic": "Bottled & Canned Soft Drinks & Carbonated Waters"
+},
+"COLB": {
+"sic": "State Commercial Banks"
+},
+"COLM": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"COMP": {
+"sic": "Real Estate Agents & Managers (For Others)"
+},
+"COP": {
+"sic": "Petroleum Refining"
+},
+"COR": {
+"sic": "Wholesale-Drugs, Proprietaries & Druggists' Sundries"
+},
+"CORT": {
+"sic": "Pharmaceutical Preparations"
+},
+"CORZ": {
+"sic": "Finance Services"
+},
+"COST": {
+"sic": "Retail-Variety Stores"
+},
+"CP": {
+"sic": "Railroads, Line-Haul Operating"
+},
+"CPA": {
+"sic": "Air Transportation, Scheduled"
+},
+"CPAY": {
+"sic": "Services-Business Services, NEC"
+},
+"CPB": {
+"sic": "Food and Kindred Products"
+},
+"CPNG": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"CPRI": {
+"sic": "Leather & Leather Products"
+},
+"CPRT": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"CPT": {
+"sic": "Real Estate Investment Trusts"
+},
+"CRBG": {
+"sic": "Life Insurance"
+},
+"CRCL": {
+"sic": "Finance Services"
+},
+"CRH": {
+"sic": "Cement, Hydraulic"
+},
+"CRL": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"CRM": {
+"sic": "Services-Prepackaged Software"
+},
+"CRML": {
+"sic": "Metal Mining"
+},
+"CROX": {
+"sic": "Rubber & Plastics Footwear"
+},
+"CRS": {
+"sic": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)"
+},
+"CRSP": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"CRVL": {
+"sic": "Insurance Agents, Brokers & Service"
+},
+"CRWD": {
+"sic": "Services-Prepackaged Software"
+},
+"CRWV": {
+"sic": "Services-Prepackaged Software"
+},
+"CSCO": {
+"sic": "Computer Communications Equipment"
+},
+"CSGP": {
+"sic": "Services-Business Services, NEC"
+},
+"CSL": {
+"sic": "Fabricated Rubber Products, NEC"
+},
+"CSTM": {
+"sic": "Secondary Smelting & Refining of  Nonferrous Metals"
+},
+"CSW": {
+"sic": "Adhesives & Sealants"
+},
+"CVCO": {
+"sic": "Mobile Homes"
+},
+"CVE": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"CVLT": {
+"sic": "Services-Prepackaged Software"
+},
+"CVNA": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"CVS": {
+"sic": "Retail-Drug Stores and Proprietary Stores"
+},
+"CVX": {
+"sic": "Petroleum Refining"
+},
+"CW": {
+"sic": "Misc Industrial & Commercial Machinery & Equipment"
+},
+"CWEN": {
+"sic": "Electric Services"
+},
+"CXW": {
+"sic": "Real Estate Investment Trusts"
+},
+"CYCNUSD": {
+"sic": ""
+},
+"D": {
+"sic": "Electric Services"
+},
+"DAKT": {
+"sic": "Miscellaneous Manufacturing Industries"
+},
+"DAL": {
+"sic": "Air Transportation, Scheduled"
+},
+"DAN": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"DAR": {
+"sic": "Fats & Oils"
+},
+"DASH": {
+"sic": "Services-Business Services, NEC"
+},
+"DD": {
+"sic": "Plastic Materials, Synth Resins & Nonvulcan Elastomers"
+},
+"DDOG": {
+"sic": "Services-Prepackaged Software"
+},
+"DDS": {
+"sic": "Retail-Department Stores"
+},
+"DE": {
+"sic": "Farm Machinery & Equipment"
+},
+"DECK": {
+"sic": "Rubber & Plastics Footwear"
+},
+"DELL": {
+"sic": "Electronic Computers"
+},
+"DGII": {
+"sic": "Computer Communications Equipment"
+},
+"DHI": {
+"sic": "Operative Builders"
+},
+"DHR": {
+"sic": "Industrial Instruments For Measurement, Display, and Control"
+},
+"DINO": {
+"sic": "Pipe Lines (No Natural Gas)"
+},
+"DIOD": {
+"sic": "Semiconductors & Related Devices"
+},
+"DIS": {
+"sic": "Services-Miscellaneous Amusement & Recreation"
+},
+"DKNG": {
+"sic": "Services-Miscellaneous Amusement & Recreation"
+},
+"DKS": {
+"sic": "Retail-Miscellaneous Shopping Goods Stores"
+},
+"DLB": {
+"sic": "Patent Owners & Lessors"
+},
+"DLR": {
+"sic": "Real Estate Investment Trusts"
+},
+"DLTR": {
+"sic": "Retail-Variety Stores"
+},
+"DMRA": {
+"sic": "Pharmaceutical Preparations"
+},
+"DNA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"DNN": {
+"sic": "Miscellaneous Metal Ores"
+},
+"DNTH": {
+"sic": "Pharmaceutical Preparations"
+},
+"DOCN": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"DOCS": {
+"sic": "Services-Computer Programming Services"
+},
+"DOCU": {
+"sic": "Services-Prepackaged Software"
+},
+"DORM": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"DOX": {
+"sic": "Services-Computer Programming Services"
+},
+"DPC": {
+"sic": "Nonferrous Foundries (Castings)"
+},
+"DRI": {
+"sic": "Retail-Eating  Places"
+},
+"DRTS": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"DSGX": {
+"sic": "Services-Prepackaged Software"
+},
+"DT": {
+"sic": "Services-Prepackaged Software"
+},
+"DTE": {
+"sic": "Electric Services"
+},
+"DUK": {
+"sic": "Electric & Other Services Combined"
+},
+"DUOL": {
+"sic": "Services-Prepackaged Software"
+},
+"DVA": {
+"sic": "Services-Misc Health & Allied Services, NEC"
+},
+"DVN": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"DY": {
+"sic": "Water, Sewer, Pipeline, Comm & Power Line Construction"
+},
+"DYN": {
+"sic": "Pharmaceutical Preparations"
+},
+"EAT": {
+"sic": "Retail-Eating  Places"
+},
+"EBAY": {
+"sic": "Services-Business Services, NEC"
+},
+"ECG": {
+"sic": "Operative Builders"
+},
+"ECHO": {
+"sic": "Communications Services, NEC"
+},
+"ED": {
+"sic": "Electric & Other Services Combined"
+},
+"EEFT": {
+"sic": "Functions Related To Depository Banking, NEC"
+},
+"EFOR": {
+"sic": "Services-Help Supply Services"
+},
+"EIX": {
+"sic": "Electric Services"
+},
+"ELAN": {
+"sic": "Pharmaceutical Preparations"
+},
+"ELF": {
+"sic": "Perfumes, Cosmetics & Other Toilet Preparations"
+},
+"ELV": {
+"sic": "Hospital & Medical Service Plans"
+},
+"EMBJ": {
+"sic": "Aircraft"
+},
+"EME": {
+"sic": "Electrical Work"
+},
+"EMR": {
+"sic": "Electronic & Other Electrical Equipment (No Computer Equip)"
+},
+"EMXC": {
+"sic": ""
+},
+"ENPH": {
+"sic": "Semiconductors & Related Devices"
+},
+"ENS": {
+"sic": "Miscellaneous Electrical Machinery, Equipment & Supplies"
+},
+"EOG": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"EPD": {
+"sic": "Natural Gas Transmission"
+},
+"EPR": {
+"sic": "Real Estate Investment Trusts"
+},
+"EQH": {
+"sic": "Insurance Agents, Brokers & Service"
+},
+"EQIX": {
+"sic": "Real Estate Investment Trusts"
+},
+"EQNR": {
+"sic": "Petroleum Refining"
+},
+"ERAS": {
+"sic": "Pharmaceutical Preparations"
+},
+"ERO": {
+"sic": "Metal Mining"
+},
+"ES": {
+"sic": "Electric Services"
+},
+"ESI": {
+"sic": "Miscellaneous Chemical Products"
+},
+"ESRT": {
+"sic": "Real Estate Investment Trusts"
+},
+"ESTA": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"ESTC": {
+"sic": "Services-Prepackaged Software"
+},
+"ETN": {
+"sic": "Misc Industrial & Commercial Machinery & Equipment"
+},
+"ETON": {
+"sic": "Pharmaceutical Preparations"
+},
+"ETOR": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"ETR": {
+"sic": "Electric Services"
+},
+"ETRA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"ETSY": {
+"sic": "Services-Business Services, NEC"
+},
+"EVGO": {
+"sic": "Services-Automotive Repair, Services & Parking"
+},
+"EVR": {
+"sic": "Investment Advice"
+},
+"EVRG": {
+"sic": "Electric & Other Services Combined"
+},
+"EVTC": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"EW": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"EWC": {
+"sic": ""
+},
+"EWW": {
+"sic": ""
+},
+"EWY": {
+"sic": ""
+},
+"EXC": {
+"sic": "Electric & Other Services Combined"
+},
+"EXI": {
+"sic": ""
+},
+"EXPE": {
+"sic": "Transportation Services"
+},
+"EXPO": {
+"sic": "Services-Management Consulting Services"
+},
+"EXR": {
+"sic": "Real Estate Investment Trusts"
+},
+"EXTR": {
+"sic": "Computer Communications Equipment"
+},
+"EYE": {
+"sic": "Ophthalmic Goods"
+},
+"FANG": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"FBIN": {
+"sic": "Millwood, Veneer, Plywood, & Structural Wood Members"
+},
+"FBP": {
+"sic": "State Commercial Banks"
+},
+"FCFS": {
+"sic": "Retail-Miscellaneous Retail"
+},
+"FCNCA": {
+"sic": "State Commercial Banks"
+},
+"FCOM": {
+"sic": ""
+},
+"FCX": {
+"sic": "Metal Mining"
+},
+"FDIS": {
+"sic": ""
+},
+"FDN": {
+"sic": ""
+},
+"FDX": {
+"sic": "Air Courier Services"
+},
+"FDXF": {
+"sic": "Air Courier Services"
+},
+"FE": {
+"sic": "Electric Services"
+},
+"FERG": {
+"sic": "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies"
+},
+"FFIV": {
+"sic": "Computer Communications Equipment"
+},
+"FHB": {
+"sic": "State Commercial Banks"
+},
+"FICO": {
+"sic": "Services-Business Services, NEC"
+},
+"FIGR": {
+"sic": "Loan Brokers"
+},
+"FIGS": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"FIS": {
+"sic": "Services-Business Services, NEC"
+},
+"FIVN": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"FLEX": {
+"sic": "Printed Circuit Boards"
+},
+"FLG": {
+"sic": "Savings Institutions, Not Federally Chartered"
+},
+"FLO": {
+"sic": "Food and Kindred Products"
+},
+"FLR": {
+"sic": "Heavy Construction Other Than Bldg Const - Contractors"
+},
+"FLS": {
+"sic": "Pumps & Pumping Equipment"
+},
+"FLUT": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"FMC": {
+"sic": "Chemicals & Allied Products"
+},
+"FN": {
+"sic": "Telephone & Telegraph Apparatus"
+},
+"FNF": {
+"sic": "Title Insurance"
+},
+"FORM": {
+"sic": "Semiconductors & Related Devices"
+},
+"FOXA": {
+"sic": "Television Broadcasting Stations"
+},
+"FPS": {
+"sic": "Electrical Industrial Apparatus"
+},
+"FRNM": {
+"sic": "Services-Medical Laboratories"
+},
+"FROG": {
+"sic": "Services-Prepackaged Software"
+},
+"FRPT": {
+"sic": "Grain Mill Products"
+},
+"FRVO": {
+"sic": "Electric Services"
+},
+"FSBC": {
+"sic": "State Commercial Banks"
+},
+"FSLY": {
+"sic": "Services-Prepackaged Software"
+},
+"FSS": {
+"sic": "Motor Vehicles & Passenger Car Bodies"
+},
+"FTAI": {
+"sic": "Services-Miscellaneous Equipment Rental & Leasing"
+},
+"FTCI": {
+"sic": "Semiconductors & Related Devices"
+},
+"FTI": {
+"sic": "Oil & Gas Field Machinery & Equipment"
+},
+"FTNT": {
+"sic": "Computer Peripheral Equipment, NEC"
+},
+"FUL": {
+"sic": "Adhesives & Sealants"
+},
+"FULT": {
+"sic": "National Commercial Banks"
+},
+"FUN": {
+"sic": "Services-Amusement & Recreation Services"
+},
+"FUTU": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"FWONK": {
+"sic": "Television Broadcasting Stations"
+},
+"GD": {
+"sic": "Ship & Boat Building & Repairing"
+},
+"GDDY": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"GE": {
+"sic": "Electronic & Other Electrical Equipment (No Computer Equip)"
+},
+"GEHC": {
+"sic": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus"
+},
+"GENB": {
+"sic": "Pharmaceutical Preparations"
+},
+"GENI": {
+"sic": "Services-Miscellaneous Amusement & Recreation"
+},
+"GEO": {
+"sic": "General Bldg Contractors - Residential Bldgs"
+},
+"GEV": {
+"sic": "Electronic & Other Electrical Equipment (No Computer Equip)"
+},
+"GGB": {
+"sic": "Steel Works, Blast Furnaces & Rolling & Finishing Mills"
+},
+"GGG": {
+"sic": "Pumps & Pumping Equipment"
+},
+"GH": {
+"sic": "Services-Medical Laboratories"
+},
+"GHC": {
+"sic": "Services-Educational Services"
+},
+"GIB": {
+"sic": "Services-Management Consulting Services"
+},
+"GIII": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"GILD": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"GILT": {
+"sic": "Radio & Tv Broadcasting & Communications Equipment"
+},
+"GKOS": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"GL": {
+"sic": "Life Insurance"
+},
+"GLD": {
+"sic": "Commodity Contracts Brokers & Dealers"
+},
+"GLOB": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"GLOO": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"GLW": {
+"sic": "Drawing & Insulating of  Nonferrous Wire"
+},
+"GLXY": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"GME": {
+"sic": "Retail-Computer & Computer Software Stores"
+},
+"GNRC": {
+"sic": "Motors & Generators"
+},
+"GNTX": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"GNW": {
+"sic": "Life Insurance"
+},
+"GOOG": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"GOOGL": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"GPC": {
+"sic": "Wholesale-Motor Vehicle Supplies & New Parts"
+},
+"GPK": {
+"sic": "Paperboard Containers & Boxes"
+},
+"GPN": {
+"sic": "Services-Business Services, NEC"
+},
+"GS": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"GSK": {
+"sic": "Pharmaceutical Preparations"
+},
+"GT": {
+"sic": "Tires & Inner Tubes"
+},
+"GTLB": {
+"sic": "Services-Prepackaged Software"
+},
+"GTX": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"GXO": {
+"sic": "Transportation Services"
+},
+"HAE": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"HAFN": {
+"sic": "Transportation Services"
+},
+"HAL": {
+"sic": "Oil & Gas Field Services, NEC"
+},
+"HALO": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"HAPN": {
+"sic": "Personal Credit Institutions"
+},
+"HAS": {
+"sic": "Games, Toys & Children's Vehicles (No Dolls & Bicycles)"
+},
+"HDB": {
+"sic": "Commercial Banks, NEC"
+},
+"HEI": {
+"sic": "Aircraft Engines & Engine Parts"
+},
+"HEI/A": {
+"sic": "Aircraft Engines & Engine Parts"
+},
+"HESM": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"HGTY": {
+"sic": "Insurance Agents, Brokers & Service"
+},
+"HGV": {
+"sic": "Hotels, Rooming Houses, Camps & Other Lodging Places"
+},
+"HII": {
+"sic": "Ship & Boat Building & Repairing"
+},
+"HIMS": {
+"sic": "Services-Offices & Clinics of  Doctors of  Medicine"
+},
+"HL": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"HLF": {
+"sic": "Wholesale-Drugs, Proprietaries & Druggists' Sundries"
+},
+"HLN": {
+"sic": "Perfumes, Cosmetics & Other Toilet Preparations"
+},
+"HMY": {
+"sic": "Gold and Silver Ores"
+},
+"HNGE": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"HNST": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"HOG": {
+"sic": "Motorcycles, Bicycles & Parts"
+},
+"HONA": {
+"sic": "Aircraft Engines & Engine Parts"
+},
+"HOOD": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"HP": {
+"sic": "Drilling Oil & Gas Wells"
+},
+"HPE": {
+"sic": "Computer & office Equipment"
+},
+"HPQ": {
+"sic": "Computer & office Equipment"
+},
+"HRB": {
+"sic": "Services-Personal Services"
+},
+"HRL": {
+"sic": "Meat Packing Plants"
+},
+"HRMY": {
+"sic": "Pharmaceutical Preparations"
+},
+"HROW": {
+"sic": "Pharmaceutical Preparations"
+},
+"HSIC": {
+"sic": "Wholesale-Medical, Dental & Hospital Equipment & Supplies"
+},
+"HST": {
+"sic": "Real Estate Investment Trusts"
+},
+"HSY": {
+"sic": "Sugar & Confectionery Products"
+},
+"HTFL": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"HTLD": {
+"sic": "Trucking (No Local)"
+},
+"HTZWW": {
+"sic": "Services-Auto Rental & Leasing (No Drivers)"
+},
+"HUBG": {
+"sic": "Arrangement of  Transportation of  Freight & Cargo"
+},
+"HUM": {
+"sic": "Hospital & Medical Service Plans"
+},
+"HUT": {
+"sic": "Finance Services"
+},
+"HWC": {
+"sic": "State Commercial Banks"
+},
+"HWM": {
+"sic": "Rolling Drawing & Extruding of  Nonferrous Metals"
+},
+"HXL": {
+"sic": "Plastic Materials, Synth Resins & Nonvulcan Elastomers"
+},
+"IAG": {
+"sic": "Gold and Silver Ores"
+},
+"IBKR": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"IBOC": {
+"sic": "State Commercial Banks"
+},
+"ICE": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"ICLR": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"IDCC": {
+"sic": "Patent Owners & Lessors"
+},
+"IDR": {
+"sic": "Gold and Silver Ores"
+},
+"IDXX": {
+"sic": "In Vitro & In Vivo Diagnostic Substances"
+},
+"IEFA": {
+"sic": ""
+},
+"IEMG": {
+"sic": ""
+},
+"IEP": {
+"sic": "Petroleum Refining"
+},
+"IESC": {
+"sic": "Electrical Work"
+},
+"IEX": {
+"sic": "Pumps & Pumping Equipment"
+},
+"IGV": {
+"sic": ""
+},
+"IHI": {
+"sic": ""
+},
+"ILMN": {
+"sic": "Laboratory Analytical Instruments"
+},
+"IMO": {
+"sic": "Petroleum Refining"
+},
+"INCY": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"INFQ": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"INOD": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"INSM": {
+"sic": "Pharmaceutical Preparations"
+},
+"INSW": {
+"sic": "Water Transportation"
+},
+"INTC": {
+"sic": "Semiconductors & Related Devices"
+},
+"INVH": {
+"sic": "Real Estate Operators (No Developers) & Lessors"
+},
+"IONS": {
+"sic": "Pharmaceutical Preparations"
+},
+"IOVA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"IP": {
+"sic": "Paper Mills"
+},
+"IQV": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"IREN": {
+"sic": "Finance Services"
+},
+"IRM": {
+"sic": "Real Estate Investment Trusts"
+},
+"ISRG": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"IT": {
+"sic": "Services-Management Services"
+},
+"ITA": {
+"sic": ""
+},
+"ITT": {
+"sic": "Pumps & Pumping Equipment"
+},
+"IWF": {
+"sic": ""
+},
+"IXJ": {
+"sic": ""
+},
+"IXN": {
+"sic": ""
+},
+"IXP": {
+"sic": ""
+},
+"IYH": {
+"sic": ""
+},
+"IYJ": {
+"sic": ""
+},
+"IYW": {
+"sic": ""
+},
+"J4D": {
+"sic": ""
+},
+"JAZZ": {
+"sic": "Pharmaceutical Preparations"
+},
+"JBL": {
+"sic": "Printed Circuit Boards"
+},
+"JBLU": {
+"sic": "Air Transportation, Scheduled"
+},
+"JBS": {
+"sic": "Meat Packing Plants"
+},
+"JCI": {
+"sic": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip"
+},
+"JEF": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"JHX": {
+"sic": "Concrete Products, Except Block & Brick"
+},
+"JMKE": {
+"sic": "Retail-Eating  Places"
+},
+"JNJ": {
+"sic": "Pharmaceutical Preparations"
+},
+"JOBY": {
+"sic": "Aircraft"
+},
+"JOE": {
+"sic": "Land Subdividers & Developers (No Cemeteries)"
+},
+"JPM": {
+"sic": "National Commercial Banks"
+},
+"JXN": {
+"sic": "Life Insurance"
+},
+"KAI": {
+"sic": "Special Industry Machinery (No Metalworking Machinery)"
+},
+"KCE": {
+"sic": ""
+},
+"KDK": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"KEYS": {
+"sic": "Industrial Instruments For Measurement, Display, and Control"
+},
+"KGS": {
+"sic": "Natural Gas Transmission"
+},
+"KHC": {
+"sic": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties"
+},
+"KKR": {
+"sic": "Investment Advice"
+},
+"KLAC": {
+"sic": "Optical Instruments & Lenses"
+},
+"KLAR": {
+"sic": "Finance Services"
+},
+"KLIC": {
+"sic": "Semiconductors & Related Devices"
+},
+"KMI": {
+"sic": "Natural Gas Transmission"
+},
+"KMPR": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"KMT": {
+"sic": "Machine Tools, Metal Cutting Types"
+},
+"KMX": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"KN": {
+"sic": "Household Audio & Video Equipment"
+},
+"KNX": {
+"sic": "Trucking (No Local)"
+},
+"KO": {
+"sic": "Beverages"
+},
+"KOF": {
+"sic": "Bottled & Canned Soft Drinks & Carbonated Waters"
+},
+"KOPN": {
+"sic": "Semiconductors & Related Devices"
+},
+"KR": {
+"sic": "Retail-Grocery Stores"
+},
+"KRYS": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"KSPI": {
+"sic": "Services-Business Services, NEC"
+},
+"KTOS": {
+"sic": "Guided Missiles & Space Vehicles & Parts"
+},
+"LASR": {
+"sic": "Semiconductors & Related Devices"
+},
+"LBRT": {
+"sic": "Oil & Gas Field Services, NEC"
+},
+"LCII": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"LEA": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"LECO": {
+"sic": "Metalworkg Machinery & Equipment"
+},
+"LEN": {
+"sic": "General Bldg Contractors - Residential Bldgs"
+},
+"LEN/B": {
+"sic": "General Bldg Contractors - Residential Bldgs"
+},
+"LEU": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"LFUS": {
+"sic": "Switchgear & Switchboard Apparatus"
+},
+"LGND": {
+"sic": "Pharmaceutical Preparations"
+},
+"LHX": {
+"sic": "Search, Detection, Navigation, Guidance, Aeronautical Sys"
+},
+"LIF": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"LII": {
+"sic": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip"
+},
+"LIME": {
+"sic": "Services-Prepackaged Software"
+},
+"LIN": {
+"sic": "Industrial Inorganic Chemicals"
+},
+"LIND": {
+"sic": "Transportation Services"
+},
+"LITE": {
+"sic": "Communications Equipment, NEC"
+},
+"LKQ": {
+"sic": "Wholesale-Motor Vehicles & Motor Vehicle Parts & Supplies"
+},
+"LLY": {
+"sic": "Pharmaceutical Preparations"
+},
+"LMT": {
+"sic": "Guided Missiles & Space Vehicles & Parts"
+},
+"LNT": {
+"sic": "Electric & Other Services Combined"
+},
+"LNTH": {
+"sic": "In Vitro & In Vivo Diagnostic Substances"
+},
+"LOPE": {
+"sic": "Services-Educational Services"
+},
+"LPG": {
+"sic": "Deep Sea Foreign Transportation of  Freight"
+},
+"LPLA": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"LPTH": {
+"sic": "Semiconductors & Related Devices"
+},
+"LQD": {
+"sic": ""
+},
+"LRCX": {
+"sic": "Special Industry Machinery, NEC"
+},
+"LRN": {
+"sic": "Services-Educational Services"
+},
+"LSCC": {
+"sic": "Semiconductors & Related Devices"
+},
+"LTH": {
+"sic": "Services-Membership Sports & Recreation Clubs"
+},
+"LULU": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"LUMN": {
+"sic": "Telephone Communications (No Radiotelephone)"
+},
+"LUNR": {
+"sic": "Search, Detection, Navigation, Guidance, Aeronautical Sys"
+},
+"LUV": {
+"sic": "Air Transportation, Scheduled"
+},
+"LVS": {
+"sic": "Hotels & Motels"
+},
+"LW": {
+"sic": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties"
+},
+"LYB": {
+"sic": "Industrial Organic Chemicals"
+},
+"LYV": {
+"sic": "Services-Amusement & Recreation Services"
+},
+"M": {
+"sic": "Retail-Department Stores"
+},
+"MA": {
+"sic": "Services-Business Services, NEC"
+},
+"MAA": {
+"sic": "Real Estate Investment Trusts"
+},
+"MAIR": {
+"sic": "Industrial & Commercial Fans & Blowers & Air Purifing Equip"
+},
+"MAN": {
+"sic": "Services-Help Supply Services"
+},
+"MAR": {
+"sic": "Hotels & Motels"
+},
+"MAS": {
+"sic": "Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures"
+},
+"MASS": {
+"sic": "Laboratory Analytical Instruments"
+},
+"MAT": {
+"sic": "Dolls & Stuffed Toys"
+},
+"MBB": {
+"sic": ""
+},
+"MBGL": {
+"sic": "Services-Business Services, NEC"
+},
+"MBX": {
+"sic": "Pharmaceutical Preparations"
+},
+"MCD": {
+"sic": "Retail-Eating  Places"
+},
+"MCHI": {
+"sic": ""
+},
+"MCHP": {
+"sic": "Semiconductors & Related Devices"
+},
+"MCK": {
+"sic": "Wholesale-Drugs, Proprietaries & Druggists' Sundries"
+},
+"MCO": {
+"sic": "Services-Consumer Credit Reporting, Collection Agencies"
+},
+"MCS": {
+"sic": "Services-Motion Picture Theaters"
+},
+"MDA": {
+"sic": "Guided Missiles & Space Vehicles & Parts"
+},
+"MDB": {
+"sic": "Services-Prepackaged Software"
+},
+"MDGL": {
+"sic": "Pharmaceutical Preparations"
+},
+"MDLN": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"MDLZ": {
+"sic": "Food and Kindred Products"
+},
+"MDT": {
+"sic": "Electromedical & Electrotherapeutic Apparatus"
+},
+"MDU": {
+"sic": "Natural Gas Distribution"
+},
+"MDWD": {
+"sic": "Medicinal Chemicals & Botanical Products"
+},
+"MEDP": {
+"sic": "Services-Commercial Physical & Biological Research"
+},
+"MELI": {
+"sic": "Services-Business Services, NEC"
+},
+"MEOH": {
+"sic": "Industrial Organic Chemicals"
+},
+"MET": {
+"sic": "Life Insurance"
+},
+"META": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"METC": {
+"sic": "Silver Ores"
+},
+"MFP": {
+"sic": "Refrigeration & Service Industry Machinery"
+},
+"MGA": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"MGM": {
+"sic": "Hotels & Motels"
+},
+"MGNI": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"MGY": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"MHK": {
+"sic": "Carpets & Rugs"
+},
+"MICC": {
+"sic": "Ice Cream & Frozen Desserts"
+},
+"MIDD": {
+"sic": "Refrigeration & Service Industry Machinery"
+},
+"MIR": {
+"sic": "Measuring & Controlling Devices, NEC"
+},
+"MIRM": {
+"sic": "Pharmaceutical Preparations"
+},
+"MITK": {
+"sic": "Computer Peripheral Equipment, NEC"
+},
+"MKL": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"MKSI": {
+"sic": "Industrial Instruments For Measurement, Display, and Control"
+},
+"MKTX": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"MLI": {
+"sic": "Rolling Drawing & Extruding of  Nonferrous Metals"
+},
+"MLKN": {
+"sic": "Office Furniture"
+},
+"MLM": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"MLTX": {
+"sic": "Pharmaceutical Preparations"
+},
+"MLW": {
+"sic": ""
+},
+"MMM": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"MMSI": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"MNST": {
+"sic": "Bottled & Canned Soft Drinks & Carbonated Waters"
+},
+"MO": {
+"sic": "Cigarettes"
+},
+"MOD": {
+"sic": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip"
+},
+"MOG/A": {
+"sic": "Misc Industrial & Commercial Machinery & Equipment"
+},
+"MOH": {
+"sic": "Hospital & Medical Service Plans"
+},
+"MP": {
+"sic": "Metal Mining"
+},
+"MPT": {
+"sic": "Real Estate Investment Trusts"
+},
+"MPWR": {
+"sic": "Semiconductors & Related Devices"
+},
+"MRCY": {
+"sic": "Electronic Components & Accessories"
+},
+"MRK": {
+"sic": "Pharmaceutical Preparations"
+},
+"MRNA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"MRVL": {
+"sic": "Semiconductors & Related Devices"
+},
+"MRX": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"MS": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"MSA": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"MSCI": {
+"sic": "Services-Business Services, NEC"
+},
+"MSFT": {
+"sic": "Services-Prepackaged Software"
+},
+"MSGK": {
+"sic": "Services-Miscellaneous Amusement & Recreation"
+},
+"MSM": {
+"sic": "Wholesale-Industrial Machinery & Equipment"
+},
+"MT": {
+"sic": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)"
+},
+"MTD": {
+"sic": "Laboratory Analytical Instruments"
+},
+"MTDR": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"MTG": {
+"sic": "Surety Insurance"
+},
+"MTRN": {
+"sic": "Metal Forgings & Stampings"
+},
+"MTSI": {
+"sic": "Semiconductors & Related Devices"
+},
+"MTW": {
+"sic": "Construction Machinery & Equip"
+},
+"MTZ": {
+"sic": "Water, Sewer, Pipeline, Comm & Power Line Construction"
+},
+"MU": {
+"sic": "Semiconductors & Related Devices"
+},
+"MUR": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"MUSA": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"MWA": {
+"sic": "Miscellaneous Fabricated Metal Products"
+},
+"MXL": {
+"sic": "Semiconductors & Related Devices"
+},
+"NAMS": {
+"sic": "Pharmaceutical Preparations"
+},
+"NATL": {
+"sic": "Calculating & Accounting Machines (No Electronic Computers)"
+},
+"NB": {
+"sic": "Metal Mining"
+},
+"NBIS": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"NBIX": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"NCLH": {
+"sic": "Water Transportation"
+},
+"NDSN": {
+"sic": "General Industrial Machinery & Equipment, NEC"
+},
+"NEE": {
+"sic": "Electric Services"
+},
+"NEM": {
+"sic": "Gold and Silver Ores"
+},
+"NESR": {
+"sic": "Oil & Gas Field Services, NEC"
+},
+"NET": {
+"sic": "Services-Prepackaged Software"
+},
+"NEXN": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"NFE": {
+"sic": "Natural Gas Distribution"
+},
+"NFLX": {
+"sic": "Services-Video Tape Rental"
+},
+"NI": {
+"sic": "Electric & Other Services Combined"
+},
+"NICE": {
+"sic": "Services-Prepackaged Software"
+},
+"NNDM": {
+"sic": "Printed Circuit Boards"
+},
+"NNN": {
+"sic": "Real Estate Investment Trusts"
+},
+"NOG": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"NOK": {
+"sic": "Radio & Tv Broadcasting & Communications Equipment"
+},
+"NOMD": {
+"sic": "Food and Kindred Products"
+},
+"NOVT": {
+"sic": "Miscellaneous Electrical Machinery, Equipment & Supplies"
+},
+"NOW": {
+"sic": "Services-Prepackaged Software"
+},
+"NPO": {
+"sic": "Gaskets, Packg & Sealg Devices & Rubber & Plastics Hose"
+},
+"NRG": {
+"sic": "Electric Services"
+},
+"NRIX": {
+"sic": "Pharmaceutical Preparations"
+},
+"NSIT": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"NTAP": {
+"sic": "Computer Storage Devices"
+},
+"NTLA": {
+"sic": "In Vitro & In Vivo Diagnostic Substances"
+},
+"NTR": {
+"sic": "Agricultural Chemicals"
+},
+"NTRA": {
+"sic": "Services-Medical Laboratories"
+},
+"NTSK": {
+"sic": "Services-Prepackaged Software"
+},
+"NU": {
+"sic": "Finance Services"
+},
+"NUE": {
+"sic": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)"
+},
+"NUTX": {
+"sic": "Services-Business Services, NEC"
+},
+"NVCR": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"NVDA": {
+"sic": "Semiconductors & Related Devices"
+},
+"NVMI": {
+"sic": "Optical Instruments & Lenses"
+},
+"NVO": {
+"sic": "Pharmaceutical Preparations"
+},
+"NVR": {
+"sic": "Operative Builders"
+},
+"NVS": {
+"sic": "Pharmaceutical Preparations"
+},
+"NVST": {
+"sic": "Dental Equipment & Supplies"
+},
+"NVT": {
+"sic": "Special Industry Machinery (No Metalworking Machinery)"
+},
+"NWL": {
+"sic": "Plastics Products, NEC"
+},
+"NWZA": {
+"sic": ""
+},
+"NXE": {
+"sic": "Miscellaneous Metal Ores"
+},
+"NXST": {
+"sic": "Television Broadcasting Stations"
+},
+"NXT": {
+"sic": "Semiconductors & Related Devices"
+},
+"NYAX": {
+"sic": "Services-Prepackaged Software"
+},
+"NYT": {
+"sic": "Newspapers: Publishing or  Publishing & Printing"
+},
+"OC": {
+"sic": "Abrasive, Asbestos & Misc Nonmetallic Mineral Prods"
+},
+"OEC": {
+"sic": "Miscellaneous Chemical Products"
+},
+"OGE": {
+"sic": "Electric Services"
+},
+"OKLO": {
+"sic": "Electric Services"
+},
+"OKTA": {
+"sic": "Services-Prepackaged Software"
+},
+"OLLI": {
+"sic": "Retail-Variety Stores"
+},
+"OLN": {
+"sic": "Chemicals & Allied Products"
+},
+"OMCL": {
+"sic": "Electronic Computers"
+},
+"OMER": {
+"sic": "Pharmaceutical Preparations"
+},
+"ON": {
+"sic": "Semiconductors & Related Devices"
+},
+"ONB": {
+"sic": "National Commercial Banks"
+},
+"ONDS": {
+"sic": "Radio & Tv Broadcasting & Communications Equipment"
+},
+"ONON": {
+"sic": "Rubber & Plastics Footwear"
+},
+"ONTO": {
+"sic": "Measuring & Controlling Devices, NEC"
+},
+"OOMA": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"ORA": {
+"sic": "Electric Services"
+},
+"ORCL": {
+"sic": "Services-Prepackaged Software"
+},
+"ORI": {
+"sic": "Surety Insurance"
+},
+"ORKA": {
+"sic": "Pharmaceutical Preparations"
+},
+"OSCR": {
+"sic": "Hospital & Medical Service Plans"
+},
+"OSK": {
+"sic": "Motor Vehicles & Passenger Car Bodies"
+},
+"OTEX": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"OUST": {
+"sic": "General Industrial Machinery & Equipment, NEC"
+},
+"OVV": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"OWL": {
+"sic": "Investment Advice"
+},
+"OXY": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"OZK": {
+"sic": ""
+},
+"P": {
+"sic": "Computer Storage Devices"
+},
+"PACB": {
+"sic": "Laboratory Analytical Instruments"
+},
+"PAG": {
+"sic": "Retail-Auto Dealers & Gasoline Stations"
+},
+"PAGS": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"PAM": {
+"sic": "Electric Services"
+},
+"PARR": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"PAYC": {
+"sic": "Services-Prepackaged Software"
+},
+"PAYO": {
+"sic": "Services-Business Services, NEC"
+},
+"PAYP": {
+"sic": "Services-Business Services, NEC"
+},
+"PB": {
+"sic": "State Commercial Banks"
+},
+"PBF": {
+"sic": "Petroleum Refining"
+},
+"PBR": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"PCG": {
+"sic": "Electric & Other Services Combined"
+},
+"PCLC": {
+"sic": ""
+},
+"PCLG": {
+"sic": ""
+},
+"PCSG": {
+"sic": ""
+},
+"PDD": {
+"sic": "Services-Business Services, NEC"
+},
+"PENG": {
+"sic": "Semiconductors & Related Devices"
+},
+"PENN": {
+"sic": "Hotels & Motels"
+},
+"PEP": {
+"sic": "Beverages"
+},
+"PERI": {
+"sic": "Services-Computer Programming Services"
+},
+"PFE": {
+"sic": "Pharmaceutical Preparations"
+},
+"PFG": {
+"sic": "Accident & Health Insurance"
+},
+"PFGC": {
+"sic": "Wholesale-Groceries, General Line"
+},
+"PG": {
+"sic": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics"
+},
+"PGEN": {
+"sic": "Pharmaceutical Preparations"
+},
+"PGNY": {
+"sic": "Services-Misc Health & Allied Services, NEC"
+},
+"PGR": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"PH": {
+"sic": "Miscellaneous Fabricated Metal Products"
+},
+"PHM": {
+"sic": "Operative Builders"
+},
+"PII": {
+"sic": "Miscellaneous Transportation Equipment"
+},
+"PINS": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"PK": {
+"sic": "Hotels & Motels"
+},
+"PKE": {
+"sic": "Aircraft Parts & Auxiliary Equipment, NEC"
+},
+"PKG": {
+"sic": "Paperboard Containers & Boxes"
+},
+"PLMR": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"PLNT": {
+"sic": "Services-Membership Sports & Recreation Clubs"
+},
+"PLSE": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"PLTR": {
+"sic": "Services-Prepackaged Software"
+},
+"PNFP": {
+"sic": "National Commercial Banks"
+},
+"POET": {
+"sic": "Semiconductors & Related Devices"
+},
+"PONY": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"POR": {
+"sic": "Electric Services"
+},
+"POST": {
+"sic": "Grain Mill Products"
+},
+"POWI": {
+"sic": "Semiconductors & Related Devices"
+},
+"POWL": {
+"sic": "Switchgear & Switchboard Apparatus"
+},
+"PPL": {
+"sic": "Electric Services"
+},
+"PPLI": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"PR": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"PRAX": {
+"sic": "Pharmaceutical Preparations"
+},
+"PRGO": {
+"sic": "Pharmaceutical Preparations"
+},
+"PRI": {
+"sic": "Life Insurance"
+},
+"PRLB": {
+"sic": "Fabricated Structural Metal Products"
+},
+"PRMB": {
+"sic": "Beverages"
+},
+"PRME": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"PRSU": {
+"sic": "Services-Miscellaneous Amusement & Recreation"
+},
+"PRU": {
+"sic": "Life Insurance"
+},
+"PSCI": {
+"sic": ""
+},
+"PSX": {
+"sic": "Petroleum Refining"
+},
+"PTC": {
+"sic": "Services-Prepackaged Software"
+},
+"PTCT": {
+"sic": "Pharmaceutical Preparations"
+},
+"PTEN": {
+"sic": "Drilling Oil & Gas Wells"
+},
+"PTON": {
+"sic": "Sporting & Athletic Goods, NEC"
+},
+"PURR": {
+"sic": "Finance Services"
+},
+"PVH": {
+"sic": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments"
+},
+"PWR": {
+"sic": "Electrical Work"
+},
+"PYPL": {
+"sic": "Services-Business Services, NEC"
+},
+"PYXS": {
+"sic": "Pharmaceutical Preparations"
+},
+"Q": {
+"sic": "Semiconductors & Related Devices"
+},
+"QCOM": {
+"sic": "Radio & Tv Broadcasting & Communications Equipment"
+},
+"QGEN": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"QNT": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"QRVO*": {
+"sic": ""
+},
+"QSI": {
+"sic": "Measuring & Controlling Devices, NEC"
+},
+"QSR": {
+"sic": "Retail-Eating  Places"
+},
+"QUIT": {
+"sic": "In Vitro & In Vivo Diagnostic Substances"
+},
+"QXO": {
+"sic": "Wholesale-Lumber & Other Construction Materials"
+},
+"RACE": {
+"sic": "Motor Vehicles & Passenger Car Bodies"
+},
+"RARE": {
+"sic": "Pharmaceutical Preparations"
+},
+"RBC": {
+"sic": "Ball & Roller Bearings"
+},
+"RBLX": {
+"sic": "Services-Prepackaged Software"
+},
+"RBRK": {
+"sic": "Services-Prepackaged Software"
+},
+"RCI": {
+"sic": "Cable & Other Pay Television Services"
+},
+"RDDT": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"RDVT": {
+"sic": "Services-Prepackaged Software"
+},
+"REF": {
+"sic": "Women's, Misses':  and Juniors Outerwear"
+},
+"REG": {
+"sic": "Real Estate Investment Trusts"
+},
+"REGN": {
+"sic": "Pharmaceutical Preparations"
+},
+"RELY": {
+"sic": "Services-Business Services, NEC"
+},
+"REZI": {
+"sic": "Wholesale-Hardware"
+},
+"RGEN": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"RHP": {
+"sic": "Real Estate Investment Trusts"
+},
+"RIG": {
+"sic": "Drilling Oil & Gas Wells"
+},
+"RIOT": {
+"sic": "Finance Services"
+},
+"RJF": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"RKLB": {
+"sic": "Guided Missiles & Space Vehicles & Parts"
+},
+"RKT": {
+"sic": "Mortgage Bankers & Loan Correspondents"
+},
+"RL": {
+"sic": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments"
+},
+"RLAY": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"RMBS": {
+"sic": "Semiconductors & Related Devices"
+},
+"RNG": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"RNR": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"ROG": {
+"sic": "Plastic Materials, Synth Resins & Nonvulcan Elastomers"
+},
+"ROIV": {
+"sic": "Pharmaceutical Preparations"
+},
+"ROKU*": {
+"sic": ""
+},
+"ROL": {
+"sic": "Services-To Dwellings & Other Buildings"
+},
+"RPM": {
+"sic": "Paints, Varnishes, Lacquers, Enamels & Allied Prods"
+},
+"RPRX": {
+"sic": "Pharmaceutical Preparations"
+},
+"RRR": {
+"sic": "Hotels & Motels"
+},
+"RRX": {
+"sic": "General Industrial Machinery & Equipment, NEC"
+},
+"RS": {
+"sic": "Wholesale-Metals Service Centers & of fices"
+},
+"RSKD": {
+"sic": "Services-Business Services, NEC"
+},
+"RTO": {
+"sic": "Services-Management Services"
+},
+"RTX": {
+"sic": "Aircraft Engines & Engine Parts"
+},
+"RUN": {
+"sic": "Construction - Special Trade Contractors"
+},
+"RVMD": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"RVTY": {
+"sic": "Laboratory Analytical Instruments"
+},
+"RXRX": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"RYTM": {
+"sic": "Pharmaceutical Preparations"
+},
+"SAFT": {
+"sic": "Fire, Marine & Casualty Insurance"
+},
+"SAIC": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"SAIL": {
+"sic": "Services-Prepackaged Software"
+},
+"SAM": {
+"sic": "Malt Beverages"
+},
+"SANM": {
+"sic": "Printed Circuit Boards"
+},
+"SAP": {
+"sic": "Services-Prepackaged Software"
+},
+"SBS": {
+"sic": "Water Supply"
+},
+"SBUX": {
+"sic": "Retail-Eating & Drinking Places"
+},
+"SCHW": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"SCTX": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"SD": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"SDGR": {
+"sic": "Pharmaceutical Preparations"
+},
+"SDRL": {
+"sic": "Drilling Oil & Gas Wells"
+},
+"SE": {
+"sic": "Services-Miscellaneous Business Services"
+},
+"SECZ": {
+"sic": "Finance Services"
+},
+"SFM": {
+"sic": "Retail-Grocery Stores"
+},
+"SGI": {
+"sic": "Household Furniture"
+},
+"SGRY": {
+"sic": "Services-General Medical & Surgical Hospitals, NEC"
+},
+"SHEL": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"SHEN": {
+"sic": "Telephone Communications (No Radiotelephone)"
+},
+"SHOE": {
+"sic": "Retail-Shoe Stores"
+},
+"SHOO": {
+"sic": "Footwear, (No Rubber)"
+},
+"SHOP": {
+"sic": "Services-Prepackaged Software"
+},
+"SHW": {
+"sic": "Retail-Building Materials, Hardware, Garden Supply"
+},
+"SILC": {
+"sic": "Computer Communications Equipment"
+},
+"SIRI": {
+"sic": "Radio Broadcasting Stations"
+},
+"SITE": {
+"sic": "Wholesale-Professional & Commercial Equipment & Supplies"
+},
+"SITM": {
+"sic": "Semiconductors & Related Devices"
+},
+"SJM": {
+"sic": "Canned, Fruits, Veg, Preserves, Jams & Jellies"
+},
+"SKHY": {
+"sic": "Semiconductors & Related Devices"
+},
+"SKM": {
+"sic": "Radiotelephone Communications"
+},
+"SKY": {
+"sic": "Mobile Homes"
+},
+"SKYW": {
+"sic": "Air Transportation, Scheduled"
+},
+"SLGL": {
+"sic": "Pharmaceutical Preparations"
+},
+"SLN": {
+"sic": "Pharmaceutical Preparations"
+},
+"SLS": {
+"sic": "Pharmaceutical Preparations"
+},
+"SM": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"SMCI": {
+"sic": "Electronic Computers"
+},
+"SMFG": {
+"sic": "Commercial Banks, NEC"
+},
+"SMH": {
+"sic": ""
+},
+"SMTC": {
+"sic": "Semiconductors & Related Devices"
+},
+"SN": {
+"sic": "Household Appliances"
+},
+"SNDK": {
+"sic": "Computer Storage Devices"
+},
+"SNEX": {
+"sic": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"SNN": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"SNOW": {
+"sic": "Services-Prepackaged Software"
+},
+"SNPS": {
+"sic": "Services-Prepackaged Software"
+},
+"SNX": {
+"sic": "Wholesale-Computers & Peripheral Equipment & Software"
+},
+"SNY": {
+"sic": "Pharmaceutical Preparations"
+},
+"SOC": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"SOFI": {
+"sic": "Finance Services"
+},
+"SOLS": {
+"sic": "Chemicals & Allied Products"
+},
+"SOLV": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"SONO": {
+"sic": "Household Audio & Video Equipment"
+},
+"SOPH": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"SOXL": {
+"sic": ""
+},
+"SOXX": {
+"sic": ""
+},
+"SPB": {
+"sic": "Miscellaneous Electrical Machinery, Equipment & Supplies"
+},
+"SPCX": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"SPGI": {
+"sic": "Services-Consumer Credit Reporting, Collection Agencies"
+},
+"SPHR": {
+"sic": "Services-Amusement & Recreation Services"
+},
+"SPOT": {
+"sic": "Radio Broadcasting Stations"
+},
+"SPY": {
+"sic": ""
+},
+"SRPT": {
+"sic": "Pharmaceutical Preparations"
+},
+"SRRK": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"SSB": {
+"sic": "State Commercial Banks"
+},
+"SSD": {
+"sic": "Cutlery, Handtools & General Hardware"
+},
+"SSRM": {
+"sic": "Mineral Royalty Traders"
+},
+"SSYS": {
+"sic": "Computer Peripheral Equipment, NEC"
+},
+"ST": {
+"sic": "Industrial Instruments For Measurement, Display, and Control"
+},
+"STE": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"STEP": {
+"sic": "Investment Advice"
+},
+"STM": {
+"sic": "Semiconductors & Related Devices"
+},
+"STNE": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"STRL": {
+"sic": "Heavy Construction Other Than Bldg Const - Contractors"
+},
+"STT": {
+"sic": "State Commercial Banks"
+},
+"STX": {
+"sic": "Computer Storage Devices"
+},
+"STZ": {
+"sic": "Beverages"
+},
+"SU": {
+"sic": "Petroleum Refining"
+},
+"SUNB": {
+"sic": "Services-Equipment Rental & Leasing, NEC"
+},
+"SVV": {
+"sic": "Retail-Miscellaneous Retail"
+},
+"SWK": {
+"sic": "Cutlery, Handtools & General Hardware"
+},
+"SYF": {
+"sic": "Finance Services"
+},
+"SYK": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"SYM": {
+"sic": "General Industrial Machinery & Equipment, NEC"
+},
+"SYNA": {
+"sic": "Semiconductors & Related Devices"
+},
+"SYY": {
+"sic": "Wholesale-Groceries & Related Products"
+},
+"T": {
+"sic": "Telephone Communications (No Radiotelephone)"
+},
+"TAC": {
+"sic": "Electric Services"
+},
+"TAK": {
+"sic": "Pharmaceutical Preparations"
+},
+"TAP": {
+"sic": "Malt Beverages"
+},
+"TCBK": {
+"sic": "State Commercial Banks"
+},
+"TCOM": {
+"sic": "Services-Business Services, NEC"
+},
+"TDG": {
+"sic": "Aircraft Parts & Auxiliary Equipment, NEC"
+},
+"TDW": {
+"sic": "Water Transportation"
+},
+"TDY": {
+"sic": "Search, Detection, Navigation, Guidance, Aeronautical Sys"
+},
+"TE": {
+"sic": "Semiconductors & Related Devices"
+},
+"TECK": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"TER": {
+"sic": "Instruments For Meas & Testing of  Electricity & Elec Signals"
+},
+"TEVA": {
+"sic": "Pharmaceutical Preparations"
+},
+"TFC": {
+"sic": "National Commercial Banks"
+},
+"TFII": {
+"sic": "Trucking & Courier Services (No Air)"
+},
+"TGT": {
+"sic": "Retail-Variety Stores"
+},
+"TGTX": {
+"sic": "Pharmaceutical Preparations"
+},
+"THC": {
+"sic": "Services-General Medical & Surgical Hospitals, NEC"
+},
+"THO": {
+"sic": "Motor Homes"
+},
+"TIGO": {
+"sic": "Radiotelephone Communications"
+},
+"TKO": {
+"sic": "Services-Amusement & Recreation Services"
+},
+"TKR": {
+"sic": "Ball & Roller Bearings"
+},
+"TLN": {
+"sic": "Electric Services"
+},
+"TME": {
+"sic": "Radio Broadcasting Stations"
+},
+"TMO": {
+"sic": "Measuring & Controlling Devices, NEC"
+},
+"TMUS": {
+"sic": "Radiotelephone Communications"
+},
+"TNET": {
+"sic": "Services-Business Services, NEC"
+},
+"TNL": {
+"sic": "Hotels & Motels"
+},
+"TOL": {
+"sic": "Operative Builders"
+},
+"TOST": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"TPG": {
+"sic": "Investment Advice"
+},
+"TPR": {
+"sic": "Leather & Leather Products"
+},
+"TREX": {
+"sic": "Lumber & Wood Products (No Furniture)"
+},
+"TRI": {
+"sic": "Miscellaneous Publishing"
+},
+"TS": {
+"sic": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)"
+},
+"TSCO": {
+"sic": "Retail-Building Materials, Hardware, Garden Supply"
+},
+"TSHA": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"TSLA": {
+"sic": "Motor Vehicles & Passenger Car Bodies"
+},
+"TSM": {
+"sic": "Semiconductors & Related Devices"
+},
+"TSN": {
+"sic": "Poultry Slaughtering and Processing"
+},
+"TTEK": {
+"sic": "Services-Engineering Services"
+},
+"TTMI": {
+"sic": "Printed Circuit Boards"
+},
+"TTWO": {
+"sic": "Services-Prepackaged Software"
+},
+"TVTX": {
+"sic": "Pharmaceutical Preparations"
+},
+"TWLO": {
+"sic": "Services-Prepackaged Software"
+},
+"TWST": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"TXG": {
+"sic": "Laboratory Analytical Instruments"
+},
+"TXN": {
+"sic": "Semiconductors & Related Devices"
+},
+"TXT": {
+"sic": "Aircraft & Parts"
+},
+"U": {
+"sic": "Services-Prepackaged Software"
+},
+"UA": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"UAA": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"UAL": {
+"sic": "Air Transportation, Scheduled"
+},
+"UBER": {
+"sic": "Services-Business Services, NEC"
+},
+"UCB": {
+"sic": "State Commercial Banks"
+},
+"UCTT": {
+"sic": "Semiconductors & Related Devices"
+},
+"UEC": {
+"sic": "Miscellaneous Metal Ores"
+},
+"UNH": {
+"sic": "Hospital & Medical Service Plans"
+},
+"UNM": {
+"sic": "Accident & Health Insurance"
+},
+"UNP": {
+"sic": "Railroads, Line-Haul Operating"
+},
+"UPS": {
+"sic": "Trucking & Courier Services (No Air)"
+},
+"UPST": {
+"sic": "Finance Services"
+},
+"URA": {
+"sic": ""
+},
+"URBN": {
+"sic": "Retail-Family Clothing Stores"
+},
+"URGN": {
+"sic": "Pharmaceutical Preparations"
+},
+"USAR": {
+"sic": "Metal Mining"
+},
+"USB": {
+"sic": "National Commercial Banks"
+},
+"USFD": {
+"sic": "Wholesale-Groceries & Related Products"
+},
+"USHY": {
+"sic": ""
+},
+"UTHR": {
+"sic": "Pharmaceutical Preparations"
+},
+"UUUU": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"V": {
+"sic": "Services-Business Services, NEC"
+},
+"VAC": {
+"sic": "Real Estate Agents & Managers (For Others)"
+},
+"VALN": {
+"sic": "Biological Products, (No Diagnostic Substances)"
+},
+"VC": {
+"sic": "Motor Vehicle Parts & Accessories"
+},
+"VCTR": {
+"sic": "Investment Advice"
+},
+"VCYT": {
+"sic": "Services-Medical Laboratories"
+},
+"VECO": {
+"sic": "Special Industry Machinery, NEC"
+},
+"VEEV": {
+"sic": "Services-Prepackaged Software"
+},
+"VELO": {
+"sic": "Special Industry Machinery, NEC"
+},
+"VIAV": {
+"sic": "Semiconductors & Related Devices"
+},
+"VICR": {
+"sic": "Electronic Components, NEC"
+},
+"VIK": {
+"sic": "Water Transportation"
+},
+"VIRT": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"VIS": {
+"sic": ""
+},
+"VIST": {
+"sic": "Crude Petroleum & Natural Gas"
+},
+"VLTO": {
+"sic": "Instruments For Meas & Testing of  Electricity & Elec Signals"
+},
+"VLY": {
+"sic": "National Commercial Banks"
+},
+"VMC": {
+"sic": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)"
+},
+"VMI": {
+"sic": "Fabricated Structural Metal Products"
+},
+"VNT": {
+"sic": "Totalizing Fluid Meters & Counting Devices"
+},
+"VOO": {
+"sic": ""
+},
+"VOX": {
+"sic": ""
+},
+"VOYA": {
+"sic": "Life Insurance"
+},
+"VPG": {
+"sic": "Electronic Components & Accessories"
+},
+"VRNS": {
+"sic": "Services-Prepackaged Software"
+},
+"VRSK": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"VRSN": {
+"sic": "Services-Computer Programming Services"
+},
+"VRT": {
+"sic": "Electronic Components, NEC"
+},
+"VRTX": {
+"sic": "Pharmaceutical Preparations"
+},
+"VSEC": {
+"sic": "Services-Engineering Services"
+},
+"VSH": {
+"sic": "Electronic Components & Accessories"
+},
+"VSNT": {
+"sic": "Television Broadcasting Stations"
+},
+"VST": {
+"sic": "Electric Services"
+},
+"VSXY": {
+"sic": "Retail-Women's Clothing Stores"
+},
+"VTRS": {
+"sic": "Pharmaceutical Preparations"
+},
+"VUG": {
+"sic": ""
+},
+"VWO": {
+"sic": ""
+},
+"VZ": {
+"sic": "Telephone Communications (No Radiotelephone)"
+},
+"W": {
+"sic": "Retail-Catalog & Mail-Order Houses"
+},
+"WAB": {
+"sic": "Railroad Equipment"
+},
+"WAL": {
+"sic": "State Commercial Banks"
+},
+"WAT": {
+"sic": "Laboratory Analytical Instruments"
+},
+"WAY": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"WBD*": {
+"sic": ""
+},
+"WCC": {
+"sic": "Wholesale-Electrical Apparatus & Equipment, Wiring Supplies "
+},
+"WCN": {
+"sic": "Refuse Systems"
+},
+"WDAY": {
+"sic": "Services-Computer Processing & Data Preparation"
+},
+"WDC": {
+"sic": "Computer Storage Devices"
+},
+"WDFC": {
+"sic": "Miscellaneous Chemical Products"
+},
+"WERN": {
+"sic": "Trucking (No Local)"
+},
+"WEX": {
+"sic": "Services-Business Services, NEC"
+},
+"WF": {
+"sic": "Commercial Banks, NEC"
+},
+"WFC": {
+"sic": "National Commercial Banks"
+},
+"WGB": {
+"sic": ""
+},
+"WGS": {
+"sic": "Services-Health Services"
+},
+"WH": {
+"sic": "Hotels & Motels"
+},
+"WING": {
+"sic": "Retail-Eating  Places"
+},
+"WIX": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"WMS": {
+"sic": "Plastics Foam Products"
+},
+"WMT": {
+"sic": "Retail-Variety Stores"
+},
+"WOLF": {
+"sic": "Semiconductors & Related Devices"
+},
+"WPC": {
+"sic": "Real Estate Investment Trusts"
+},
+"WRD": {
+"sic": "Services-Computer Integrated Systems Design"
+},
+"WSC": {
+"sic": "Services-Miscellaneous Equipment Rental & Leasing"
+},
+"WSFS": {
+"sic": "National Commercial Banks"
+},
+"WSM": {
+"sic": "Retail-Home Furniture, Furnishings & Equipment Stores"
+},
+"WST": {
+"sic": "Surgical & Medical Instruments & Apparatus"
+},
+"WT": {
+"sic": "Security Brokers, Dealers & Flotation Companies"
+},
+"WTRG": {
+"sic": "Water Supply"
+},
+"WTS": {
+"sic": "Miscellaneous Fabricated Metal Products"
+},
+"WU": {
+"sic": "Services-Business Services, NEC"
+},
+"WULF": {
+"sic": "Finance Services"
+},
+"WVE": {
+"sic": "Pharmaceutical Preparations"
+},
+"WWW": {
+"sic": "Footwear, (No Rubber)"
+},
+"XAR": {
+"sic": ""
+},
+"XE": {
+"sic": "Fabricated Plate Work (Boiler Shops)"
+},
+"XEL": {
+"sic": "Electric & Other Services Combined"
+},
+"XLI": {
+"sic": ""
+},
+"XLU": {
+"sic": ""
+},
+"XLY": {
+"sic": ""
+},
+"XMTR": {
+"sic": "Services-Business Services, NEC"
+},
+"XNDU": {
+"sic": "Electronic Computers"
+},
+"XOM": {
+"sic": "Petroleum Refining"
+},
+"XPO": {
+"sic": "Transportation Services"
+},
+"XRAY": {
+"sic": "Dental Equipment & Supplies"
+},
+"XYZ": {
+"sic": "Services-Prepackaged Software"
+},
+"YARW": {
+"sic": "Pharmaceutical Preparations"
+},
+"YOU": {
+"sic": "Services-Prepackaged Software"
+},
+"YPF": {
+"sic": "Petroleum Refining"
+},
+"YUM": {
+"sic": "Retail-Eating  Places"
+},
+"Z": {
+"sic": "Services-Business Services, NEC"
+},
+"ZBH": {
+"sic": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
+"ZBRA": {
+"sic": "General Industrial Machinery & Equipment"
+},
+"ZD": {
+"sic": "Telegraph & Other Message Communications"
+},
+"ZGN": {
+"sic": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl"
+},
+"ZM": {
+"sic": "Services-Computer Programming, Data Processing, Etc."
+},
+"ZS": {
+"sic": "Services-Computer Programming Services"
+},
+"ZTS": {
+"sic": "Pharmaceutical Preparations"
+},
+"ZWS": {
+"sic": "General Industrial Machinery & Equipment"
+}
+}

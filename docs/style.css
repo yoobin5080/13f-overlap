@@ -297,3 +297,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 @media (prefers-reduced-motion: reduce) { .chtoggle .car { transition: none; } }
 
 .phint { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--mute); }
+
+/* 종목 설명 */
+.co { margin: 10px 0 2px; }
+.co .cod { margin: 0; font-size: 14px; line-height: 1.6; }
+.co .coi { margin: 6px 0 0; font: 12px/1.5 var(--f-mono); color: var(--mute); }
+.co .coi span { margin-right: 6px; padding-right: 8px; border-right: 1px solid var(--rule); }
