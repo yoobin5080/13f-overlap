@@ -284,3 +284,14 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .cwrap .cvw { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 3; }
 .cmsg { color: var(--mute); text-align: center; padding: 44px 0; font-size: 13px; margin: 0; }
 .cnote { font-size: 12px; color: var(--mute); line-height: 1.5; margin: 4px 0 0; }
+
+/* 차트 접이식 헤더 */
+.chtoggle { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 46px; padding: 0 2px; background: transparent; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); border-radius: 0; color: var(--ink); text-align: left; cursor: pointer; align-items: center; }
+.chtoggle .clabel { font-weight: 600; font-size: 14px; }
+.chtoggle .csum { font: 13px var(--f-mono); color: var(--mute); }
+.chtoggle .car { margin-left: auto; color: var(--mute); transition: transform .2s; }
+.chtoggle[aria-expanded="true"] .car { transform: rotate(180deg); }
+.chtoggle:disabled { cursor: default; opacity: .6; }
+.chtoggle:disabled .car { visibility: hidden; }
+.cpanel { padding-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .chtoggle .car { transition: none; } }

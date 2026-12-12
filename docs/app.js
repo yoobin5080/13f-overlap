@@ -296,12 +296,17 @@ function fmtTime(ts, per) {
     : { month: 'numeric', day: 'numeric' };
   return (tFmt[per] || (tFmt[per] = new Intl.DateTimeFormat('ko-KR', { timeZone: 'America/New_York', ...o }))).format(ts * 1000);
 }
+/* 접이식: 처음엔 한 줄만 보여 보유 현황이 바로 보이게 하고, 한 번 펼치면 다음 종목에서도 펼친 상태를 유지한다 */
 function chartHtml() {
+  const open = localStorage.getItem('13f.chart') === '1';
   return `<section class="chart" id="chart" aria-label="주가 차트">
-    <div class="range" role="group" aria-label="기간">${RANGES.map(([k, l]) => `<button type="button" data-per="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
-    <div class="chead"><b class="cpx"></b><span class="cchg"></span><span class="ctime"></span></div>
-    <div class="cbody"><p class="cmsg">차트를 불러오는 중입니다.</p></div>
-    <p class="cnote" hidden></p>
+    <button type="button" class="chtoggle" aria-expanded="${open}" aria-controls="cpanel"><span class="clabel">주가 차트</span><span class="csum">불러오는 중</span><span class="car" aria-hidden="true">▾</span></button>
+    <div class="cpanel" id="cpanel"${open ? '' : ' hidden'}>
+      <div class="range" role="group" aria-label="기간">${RANGES.map(([k, l]) => `<button type="button" data-per="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+      <div class="chead"><b class="cpx"></b><span class="cchg"></span><span class="ctime"></span></div>
+      <div class="cbody"><p class="cmsg">차트를 불러오는 중입니다.</p></div>
+      <p class="cnote" hidden></p>
+    </div>
   </section>`;
 }
 async function initChart(t, bands) {
@@ -310,8 +315,19 @@ async function initChart(t, bands) {
   const sh = await loadShard(t);
   if (!document.body.contains(box) || box.dataset.t !== t) return; /* 그 사이 다른 종목을 열었으면 버린다 */
   const rec = sh && sh[t];
-  if (!rec) { $('.cbody', box).innerHTML = '<p class="cmsg">차트 데이터가 없습니다.</p>'; $('.range', box).hidden = true; $('.chead', box).hidden = true; return; }
+  const tg = $('.chtoggle', box), panel = $('.cpanel', box);
+  tg.addEventListener('click', () => {
+    const open = tg.getAttribute('aria-expanded') !== 'true';
+    tg.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
+    localStorage.setItem('13f.chart', open ? '1' : '0');
+  });
+  if (!rec) {
+    $('.csum', box).textContent = '데이터 없음'; tg.disabled = true; panel.hidden = true; tg.setAttribute('aria-expanded', 'false');
+    return;
+  }
   box._rec = rec;
+  const y = pickSeries(rec, '1y');
+  $('.csum', box).innerHTML = y ? `1년 ${chgTag((y.C[y.C.length - 1] / y.C[0] - 1) * 100)}` : '';
   const ok = RANGES.filter(([k]) => pickSeries(rec, k));
   $$('.range button', box).forEach(b => { b.disabled = !ok.some(([k]) => k === b.dataset.per); });
   $('.range', box).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) paintChart(box, b.dataset.per); });
