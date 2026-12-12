@@ -50,7 +50,11 @@
 1. EDGAR 수집·집계 스크립트 (CUSIP → 티커 매핑 포함) - 완료
 2. 모바일 우선 웹앱 (선택, 겹침 순위, 변화 표시, 내 보유 비교, 추정 매수 구간) - 완료
 3. 이 PC에서 확인 - 완료 (모바일 375px, 데스크톱 1280px)
-4. GitHub Actions 자동 갱신과 Pages 배포 (GitHub 계정 접근 필요하므로 확인 후 진행) - 예정
+4. GitHub Actions 자동 갱신과 Pages 배포 - 완료 (2026-12-12)
+   - 주소: https://yoobin5080.github.io/13f-overlap/
+   - 저장소(공개): https://github.com/yoobin5080/13f-overlap
+   - 갱신: 평일 UTC 23:30 자동 실행, 수동 실행은 `gh workflow run update.yml --repo yoobin5080/13f-overlap`
+   - 저장소 Secrets에 `SEC_USER_AGENT` 등록됨 (값은 코드에 없음)
 
 ## 구현 현황 (2026-12-12)
 - 폴더: `scripts/`(수집), `data/`(투자자 목록, 티커 캐시), `docs/`(웹앱과 결과 데이터, GitHub Pages가 서비스할 폴더)
@@ -69,8 +73,7 @@
 3. `python -I scripts\prices.py` : 주가와 추정 매수 구간 계산 (`data\prices.json` 생성 후 `docs\data`로 복사 필요, 배포 단계에서 경로 정리 예정)
 4. `docs` 폴더를 정적 서버로 열기 (예: `python -m http.server 8123 --directory docs`)
 
-## 남은 작업
-- prices.py 출력 경로를 `docs/data`로 통일
-- GitHub Actions 일일 갱신 워크플로 작성 (SEC_USER_AGENT는 저장소 Secrets에 저장)
-- 웹폰트 자체 호스팅, 홈 화면 추가용 아이콘과 manifest
-- GitHub Pages 배포 (계정 접근 필요)
+## 남은 작업 (선택)
+- 웹폰트 자체 호스팅 (지금은 Google Fonts와 jsDelivr CDN 사용)
+- 홈 화면 추가용 아이콘과 manifest
+- 안전장치 동작: 수집 성공이 80% 미만이면 기존 데이터를 덮어쓰지 않고 중단, 주가는 50% 미만이면 중단
