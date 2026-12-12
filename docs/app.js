@@ -1,0 +1,318 @@
+(() => {
+'use strict';
+
+/* ---------- 유틸 ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('13f.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('13f.' + k, JSON.stringify(v)); } catch { /* 저장 불가 환경은 무시 */ } },
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const usd = n => n >= 1e9 ? '$' + (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? '$' + Math.round(n / 1e6) + 'M' : '$' + Math.round(n / 1e3) + 'K';
+const px = n => '$' + n.toFixed(2);
+const sgn = (n, d = 0) => (n > 0 ? '+' : '') + n.toFixed(d) + '%';
+const qty = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+const TAGS = { value: '가치', growth: '성장', activist: '행동주의', macro: '매크로', concentrated: '집중투자', contrarian: '역발상', quality: '우량주' };
+const PAGE = 60;
+
+/* ---------- 상태 ---------- */
+const S = {
+  invs: [], secs: {}, prices: {}, sel: new Set(), generated: '',
+  mine: LS.get('mine', []),
+  f: Object.assign({ nasdaq: false, notMine: false, min: 2, sort: 'n', q: '' }, LS.get('f', {})),
+  invQ: '', shown: PAGE, rowsByC: new Map(), tickerIdx: new Map(),
+};
+
+/* ---------- 변화 판정 ---------- */
+const SPLITS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50];
+const SPLIT_ALL = [...SPLITS, ...SPLITS.map(x => 1 / x)];
+function status(sh, prev, hasPrev, sr = 1) {
+  if (!hasPrev) return { k: 'same' };
+  if (prev == null) return { k: 'new' };
+  const r = sh / (prev * sr);           // 분할이 있었다면 비율을 보정해서 비교
+  const split = sr !== 1;
+  if (r > 1.03) return { k: 'up', pct: (r - 1) * 100, split };   // 3% 이하는 리밸런싱 잡음으로 보고 유지 처리
+  if (r < 0.97) return { k: 'down', pct: (r - 1) * 100, split };
+  return { k: 'same', split };
+}
+/* 한 종목을 가진 투자자 대부분이 같은 분할 비율(2배, 10배 등)로 바뀌었으면 주식 분할로 본다. */
+function detectSplits() {
+  const rat = {}; S.split = {};
+  for (const inv of S.invs) {
+    if (inv.stale || !inv.prevPeriod) continue;
+    for (const [c, [sh]] of Object.entries(inv.holdings)) {
+      const p = inv.prev[c];
+      if (p && p[0] > 0) (rat[c] ||= []).push(sh / p[0]);
+    }
+  }
+  for (const [c, arr] of Object.entries(rat)) {
+    if (arr.length < 3) continue;
+    arr.sort((a, b) => a - b);
+    const med = arr[Math.floor(arr.length / 2)];
+    const hit = SPLIT_ALL.find(s => Math.abs(med / s - 1) < 0.02);
+    if (!hit) continue;
+    const near = arr.filter(r => Math.abs(r / hit - 1) < 0.02).length;
+    if (near >= Math.max(3, Math.ceil(arr.length * 0.6))) S.split[c] = hit;
+  }
+}
+
+/* ---------- 집계 ---------- */
+function computeRows() {
+  const sel = S.invs.filter(i => S.sel.has(i.id));
+  const map = new Map();
+  sel.forEach((inv, idx) => {
+    const hasPrev = !!inv.prevPeriod;
+    for (const [c, [sh, val]] of Object.entries(inv.holdings)) {
+      const p = inv.prev[c];
+      let r = map.get(c); if (!r) map.set(c, r = { c, holders: [], sold: [], total: 0 });
+      r.holders.push({ idx, inv, sh, val, w: val / inv.total, prevSh: p ? p[0] : null, st: status(sh, p ? p[0] : null, hasPrev, S.split[c] || 1) });
+      r.total += val;
+    }
+    if (hasPrev) for (const c of Object.keys(inv.prev)) {
+      if (c in inv.holdings) continue;
+      let r = map.get(c); if (!r) map.set(c, r = { c, holders: [], sold: [], total: 0 });
+      r.sold.push({ idx, inv, prevSh: inv.prev[c][0] });
+    }
+  });
+  for (const r of map.values()) {
+    r.n = r.holders.length;
+    r.buy = r.holders.filter(h => h.st.k === 'up' || h.st.k === 'new').length;
+    r.cut = r.holders.filter(h => h.st.k === 'down').length + r.sold.length;
+  }
+  S.rowsByC = map;
+  return { map, sel };
+}
+const mineSet = () => new Set(S.mine.map(norm));
+const isMine = c => { const t = S.secs[c] && S.secs[c].t; return !!t && mineSet().has(norm(t)); };
+
+/* ---------- 겹침 목록 ---------- */
+function renderOverlap() {
+  const { map, sel } = computeRows();
+  const ms = mineSet();
+  const q = S.f.q.trim().toLowerCase();
+  let rows = [...map.values()].filter(r => {
+    const s = S.secs[r.c];
+    if (r.n < S.f.min) return false;
+    if (S.f.nasdaq && s.x !== 'NASDAQ') return false;
+    if (S.f.notMine && s.t && ms.has(norm(s.t))) return false;
+    if (q && !((s.t || '').toLowerCase().includes(q) || (s.n || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const key = { n: r => [r.n, r.total], buy: r => [r.buy, r.n], sell: r => [r.cut, r.n], val: r => [r.total, r.n] }[S.f.sort];
+  rows.sort((a, b) => { const x = key(a), y = key(b); return (y[0] - x[0]) || (y[1] - x[1]); });
+
+  $('#ov-count').textContent = `${rows.length}개 종목 / ${sel.length}명 기준`;
+  const box = $('#rows');
+  if (!sel.length) {
+    box.innerHTML = `<li class="empty"><b>선택된 투자자가 없습니다.</b>투자자 탭에서 한 명 이상 골라 주세요.</li>`;
+    $('#more').hidden = true; return;
+  }
+  if (!rows.length) {
+    box.innerHTML = `<li class="empty"><b>조건에 맞는 종목이 없습니다.</b>최소 보유자 수를 낮추거나 필터를 해제해 보세요.</li>`;
+    $('#more').hidden = true; return;
+  }
+  const cols = Math.ceil(sel.length / 2);
+  box.innerHTML = rows.slice(0, S.shown).map((r, i) => {
+    const s = S.secs[r.c];
+    const dots = Array(sel.length).fill('none');
+    r.holders.forEach(h => { dots[h.idx] = h.st.k === 'new' ? 'up' : h.st.k; });
+    r.sold.forEach(h => { dots[h.idx] = 'sold'; });
+    const dotHtml = dots.map(d => `<i class="d d-${d}"></i>`).join('');
+    const parts = [];
+    if (r.buy) parts.push(`<span>매수 <b>${r.buy}</b></span>`);
+    if (r.cut) parts.push(`<span>매도 <b>${r.cut}</b></span>`);
+    const label = `${s.t || s.n}, ${r.n}명 보유, 매수 ${r.buy}명, 매도 ${r.cut}명`;
+    return `<li><button class="row" data-c="${esc(r.c)}" style="animation-delay:${Math.min(i, 12) * 18}ms" aria-label="${esc(label)}">
+      <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+      <span class="id"><span class="tk">${esc(s.t || '티커 없음')}</span>${isMine(r.c) ? '<span class="tag-mine">보유</span>' : ''}<span class="nm">${esc(s.n)}</span></span>
+      <span class="ct">${r.n}<small>/${sel.length}</small></span>
+      <span class="dots" style="--cols:${cols}" aria-hidden="true">${dotHtml}</span>
+      <span class="chg">${parts.join('') || '<span>이번 분기 변동 없음</span>'}<span>${usd(r.total)}</span></span>
+    </button></li>`;
+  }).join('');
+  $('#more').hidden = rows.length <= S.shown;
+}
+
+/* ---------- 투자자 목록 ---------- */
+function renderPresets() {
+  const tags = Object.keys(TAGS).filter(t => S.invs.some(i => !i.stale && i.tags.includes(t)));
+  $('#presets').innerHTML =
+    `<button class="chip" type="button" data-p="*">전체</button>` +
+    tags.map(t => `<button class="chip" type="button" data-p="${t}">${TAGS[t]}</button>`).join('') +
+    `<button class="chip" type="button" data-p="-">모두 해제</button>`;
+}
+function renderInvestors() {
+  const q = S.invQ.trim().toLowerCase();
+  const list = S.invs.filter(i => !q || (i.name + ' ' + i.org).toLowerCase().includes(q));
+  const active = S.invs.filter(i => !i.stale);
+  $('#inv-count').textContent = `${S.sel.size} / ${active.length}명 선택`;
+  $('#invlist').innerHTML = list.map(i => {
+    const n = Object.keys(i.holdings).length;
+    const tags = i.tags.map(t => TAGS[t]).filter(Boolean).join(', ');
+    return `<li><label class="inv" ${i.stale ? 'aria-disabled="true"' : ''}>
+      <input type="checkbox" data-id="${esc(i.id)}" ${S.sel.has(i.id) ? 'checked' : ''} ${i.stale ? 'disabled' : ''}><span class="box"></span>
+      <span class="who"><b>${esc(i.name)}</b><small>${esc(i.org)}${tags ? ' / ' + esc(tags) : ''}</small></span>
+      <span class="meta">${i.stale ? `<span class="warn">공시 오래됨</span><br>${esc(i.period.slice(0, 7))}` : `${n}종목<br>${esc(i.period.slice(0, 7))}`}</span>
+    </label></li>`;
+  }).join('') || `<li class="empty">검색 결과가 없습니다.</li>`;
+  const sig = [...S.sel].sort().join();
+  $$('#presets .chip').forEach(b => {
+    const p = b.dataset.p; let on = false;
+    if (p === '*') on = active.every(i => S.sel.has(i.id));
+    else if (p !== '-') { const g = active.filter(i => i.tags.includes(p)); on = g.length > 0 && g.length === S.sel.size && g.every(i => S.sel.has(i.id)); }
+    b.setAttribute('aria-pressed', String(on));
+  });
+  void sig;
+}
+function saveSel() { LS.set('sel', [...S.sel]); }
+
+/* ---------- 내 종목 ---------- */
+function renderMine() {
+  $('#mine-count').textContent = `${S.mine.length}개`;
+  $('#mine-in').value = S.mine.join(', ');
+  const box = $('#minelist');
+  if (!S.mine.length) { box.innerHTML = `<li class="empty"><b>아직 등록한 종목이 없습니다.</b>보유 종목을 입력하면 투자자들의 매수와 매도 흐름을 같이 보여줍니다.</li>`; return; }
+  box.innerHTML = S.mine.map(t => {
+    const c = S.tickerIdx.get(norm(t));
+    const s = c && S.secs[c];
+    const r = c && S.rowsByC.get(c);
+    if (!s) return `<li class="mine-item"><span class="tk">${esc(t)}</span><span class="nm">추적 목록에 없는 종목</span><span class="st">-</span></li>`;
+    const st = r && (r.n || r.sold.length)
+      ? `보유 <b>${r.n}</b>명<br>매수 ${r.buy} / 매도 ${r.cut}${r.cut > r.buy ? ' <em>매도 우세</em>' : ''}`
+      : '선택한 투자자 중<br>보유자 없음';
+    return `<li class="mine-item" data-c="${esc(c)}" style="cursor:pointer"><span class="tk">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span><span class="st">${st}</span></li>`;
+  }).join('');
+}
+function parseMine(text) {
+  const out = [], seen = new Set();
+  (text.toUpperCase().match(/[A-Z][A-Z0-9.\-\/]{0,9}/g) || []).forEach(t => { const k = norm(t); if (k && !seen.has(k)) { seen.add(k); out.push(t.replace(/[\/-]/g, '.')); } });
+  return out;
+}
+
+/* ---------- 상세 시트 ---------- */
+function chgText(st) {
+  if (st.k === 'new') return '<span class="up">신규 매수</span>';
+  if (st.k === 'up') return `<span class="up">증가 ${sgn(st.pct)}</span>`;
+  if (st.k === 'down') return `<b>감소 ${sgn(st.pct)}</b>`;
+  return st.split ? '유지 (주식 분할 보정)' : '유지';
+}
+function openSheet(c) {
+  const s = S.secs[c], r = S.rowsByC.get(c); if (!s || !r) return;
+  const pr = s.t ? S.prices[s.t] : null;
+  const hs = [...r.holders].sort((a, b) => b.w - a.w);
+  const holdersHtml = hs.map(h => {
+    let est = '';
+    if ((h.st.k === 'up' || h.st.k === 'new') && h.inv.prevPeriod && pr) {
+      const w = pr.win && pr.win[h.inv.prevPeriod + '_' + h.inv.period];
+      if (w) est = `<span class="est">추정 매수 구간 <b>${px(w.vwap)}</b> (${px(w.lo)} ~ ${px(w.hi)})${pr.last ? ` / 현재가 대비 <b>${sgn((pr.last / w.vwap - 1) * 100, 1)}</b>` : ''}</span>`;
+    }
+    const added = h.prevSh != null && h.st.k === 'up' ? ` (+${qty(h.sh - h.prevSh * (S.split[c] || 1))}주)` : h.st.k === 'new' ? ` (+${qty(h.sh)}주)` : '';
+    return `<li><span class="who"><b>${esc(h.inv.name)}</b><small>${esc(h.inv.org)}</small></span><span class="wt">${(h.w * 100).toFixed(1)}%</span>
+      <span class="ch">${qty(h.sh)}주${esc(added)} / ${usd(h.val)} / ${chgText(h.st)}</span>${est}</li>`;
+  }).join('');
+  const soldHtml = r.sold.length ? `<h4>이번 분기에 전량 매도</h4><ul class="hl">${r.sold.map(h => `<li><span class="who"><b>${esc(h.inv.name)}</b><small>${esc(h.inv.org)}</small></span><span class="wt">0%</span><span class="ch">직전 분기 ${qty(h.prevSh)}주 보유</span></li>`).join('')}</ul>` : '';
+  $('#sheet-body').innerHTML = `
+    <p class="sub">${esc(s.x === 'NASDAQ' ? 'NASDAQ' : '미국 상장')}${isMine(c) ? ' / 내 보유 종목' : ''}</p>
+    <h3 id="sh-title">${esc(s.t || '티커 없음')}</h3>
+    <p class="sub">${esc(s.n)}</p>
+    <dl class="facts">
+      <div><dt>보유 투자자</dt><dd>${r.n}명</dd></div>
+      <div><dt>매수 / 매도</dt><dd>${r.buy} / ${r.cut}</dd></div>
+      <div><dt>${pr ? '최근 종가' : '합산 금액'}</dt><dd>${pr ? px(pr.last) : usd(r.total)}</dd></div>
+    </dl>
+    <h4>보유 현황 (포트폴리오 내 비중순)</h4>
+    <ul class="hl">${holdersHtml || '<li class="empty">선택한 투자자 중 보유자가 없습니다.</li>'}</ul>
+    ${soldHtml}
+    <p class="note">추정 매수 구간은 직전 분기 말부터 이번 분기 말까지의 거래량 가중 평균가와 최저 최고가입니다. 공시에는 실제 매입가가 없어 참고용 추정치입니다.</p>`;
+  const sh = $('#sheet'), sc = $('#scrim');
+  sh.hidden = false; sc.hidden = false;
+  requestAnimationFrame(() => { sh.classList.add('on'); sc.classList.add('on'); });
+  sh.scrollTop = 0; $('#sheet-close').focus({ preventScroll: true });
+  S.lastFocus = document.activeElement;
+}
+function closeSheet() {
+  const sh = $('#sheet'), sc = $('#scrim');
+  sh.classList.remove('on'); sc.classList.remove('on');
+  setTimeout(() => { sh.hidden = true; sc.hidden = true; }, 330);
+}
+
+/* ---------- 이벤트 ---------- */
+function setView(v) {
+  document.body.dataset.view = v;
+  $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === v ? 'page' : 'false'));
+  window.scrollTo({ top: 0 });
+  if (v === 'mine') renderMine();
+}
+function syncControls() {
+  $$('.seg').forEach(b => b.setAttribute('aria-pressed', String(!!S.f[b.dataset.f])));
+  $('#minv').textContent = S.f.min; $('#sort').value = S.f.sort; $('#q').value = S.f.q;
+}
+function refresh() { S.shown = PAGE; renderInvestors(); renderOverlap(); renderMine(); }
+
+function bind() {
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.tab)));
+  $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) openSheet(b.dataset.c); });
+  $('#minelist').addEventListener('click', e => { const li = e.target.closest('[data-c]'); if (li) openSheet(li.dataset.c); });
+  $('#more').addEventListener('click', () => { S.shown += PAGE; renderOverlap(); });
+  $('#scrim').addEventListener('click', closeSheet);
+  $('#sheet-close').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+
+  $('#invlist').addEventListener('change', e => {
+    const id = e.target.dataset.id; if (!id) return;
+    e.target.checked ? S.sel.add(id) : S.sel.delete(id);
+    saveSel(); refresh();
+  });
+  $('#inv-q').addEventListener('input', e => { S.invQ = e.target.value; renderInvestors(); });
+  $('#presets').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const p = b.dataset.p, active = S.invs.filter(i => !i.stale);
+    S.sel = new Set(p === '*' ? active.map(i => i.id) : p === '-' ? [] : active.filter(i => i.tags.includes(p)).map(i => i.id));
+    saveSel(); refresh();
+  });
+
+  $$('.seg').forEach(b => b.addEventListener('click', () => { S.f[b.dataset.f] = !S.f[b.dataset.f]; LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); }));
+  $('#min-dec').addEventListener('click', () => { S.f.min = Math.max(1, S.f.min - 1); LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); });
+  $('#min-inc').addEventListener('click', () => { S.f.min = Math.min(Math.max(2, S.sel.size), S.f.min + 1); LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); });
+  $('#sort').addEventListener('change', e => { S.f.sort = e.target.value; LS.set('f', S.f); S.shown = PAGE; renderOverlap(); });
+  $('#q').addEventListener('input', e => { S.f.q = e.target.value; LS.set('f', S.f); S.shown = PAGE; renderOverlap(); });
+
+  $('#mine-save').addEventListener('click', () => { S.mine = parseMine($('#mine-in').value); LS.set('mine', S.mine); renderMine(); renderOverlap(); });
+  $('#mine-clear').addEventListener('click', () => { S.mine = []; LS.set('mine', S.mine); renderMine(); renderOverlap(); });
+
+  const root = document.documentElement;
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { $('#theme').textContent = dark() ? '라이트' : '다크'; };
+  const saved = LS.get('theme', null); if (saved) root.dataset.theme = saved;
+  label();
+  $('#theme').addEventListener('click', () => { const next = dark() ? 'light' : 'dark'; root.dataset.theme = next; LS.set('theme', next); label(); });
+}
+
+/* ---------- 시작 ---------- */
+async function load() {
+  $('#rows').innerHTML = '<li class="skel"></li>'.repeat(7);
+  try {
+    const [h, p] = await Promise.all([
+      fetch('data/holdings.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('data/prices.json').then(r => r.ok ? r.json() : { prices: {} }).catch(() => ({ prices: {} })),
+    ]);
+    S.secs = h.securities; S.prices = p.prices || {}; S.generated = h.generated;
+    S.invs = h.investors.map(i => ({ ...i, total: Object.values(i.holdings).reduce((a, v) => a + v[1], 0) || 1 }));
+    detectSplits();
+    for (const [c, s] of Object.entries(S.secs)) if (s.t && !S.tickerIdx.has(norm(s.t))) S.tickerIdx.set(norm(s.t), c);
+    const active = S.invs.filter(i => !i.stale);
+    const saved = LS.get('sel', null);
+    S.sel = new Set((saved || active.map(i => i.id)).filter(id => active.some(i => i.id === id)));
+    const latest = active.map(i => i.period).sort().pop();
+    $('#asof').textContent = `공시 기준 ${latest}   갱신 ${S.generated.slice(0, 10)}`;
+    renderPresets(); syncControls(); refresh();
+  } catch (e) {
+    $('#rows').innerHTML = `<li class="empty"><b>데이터를 불러오지 못했습니다.</b>잠시 후 다시 시도해 주세요. (${esc(e.message)})</li>`;
+    $('#asof').textContent = '불러오기 실패';
+  }
+}
+bind();
+load();
+})();
