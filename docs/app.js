@@ -370,8 +370,8 @@ async function load() {
   $('#rows').innerHTML = '<li class="skel"></li>'.repeat(7);
   try {
     const [h, p] = await Promise.all([
-      fetch('data/holdings.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch('data/prices.json').then(r => r.ok ? r.json() : { prices: {} }).catch(() => ({ prices: {} })),
+      fetch('data/holdings.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { prices: {} }).catch(() => ({ prices: {} })),
     ]);
     S.secs = h.securities; S.prices = p.prices || {}; S.generated = h.generated;
     S.invs = h.investors.map(i => ({ ...i, total: Object.values(i.holdings).reduce((a, v) => a + v[1], 0) || 1 }));
