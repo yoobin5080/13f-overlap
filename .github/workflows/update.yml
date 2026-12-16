@@ -64,7 +64,12 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "데이터 갱신"
-            git push
+            # 그동안 저장소가 바뀌었을 수 있으므로 합친 뒤 올린다(충돌 시 방금 수집한 데이터를 우선).
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+              sleep 5
+            done
+            echo "저장 실패"; exit 1
           fi
 
       # 차트 파일은 매일 통째로 바뀌어 저장소 기록이 불어나므로, 기록을 남기지 않는 별도 브랜치에 덮어쓴다.
