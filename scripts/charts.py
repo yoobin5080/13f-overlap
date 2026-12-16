@@ -36,6 +36,16 @@ def pack(res):
 
 
 def main():
+    # 차트는 거래일당 한 번만 받는다: 그날 주가 갱신이 성공한 뒤에, 아직 그날 차트를 받지 않았을 때만 실행한다.
+    st_path = ROOT / "docs" / "data" / "status.json"
+    status = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {}
+    as_of = status.get("pricesAsOf", "")
+    if not as_of:
+        print("주가 갱신이 아직 성공하지 않아 차트 수집을 건너뜁니다.")
+        return
+    if status.get("chartsAsOf", "") >= as_of and not os.environ.get("FORCE_CHARTS"):
+        print(f"이미 {as_of} 거래일 차트를 받았습니다. 건너뜁니다.")
+        return
     prices = json.loads((ROOT / "docs" / "data" / "prices.json").read_text(encoding="utf-8"))["prices"]
     tickers = sorted(prices)
     limit = int(os.environ.get("CHARTS_LIMIT", "0") or 0)
@@ -75,6 +85,9 @@ def main():
     )
     shutil.rmtree(OUT, ignore_errors=True)
     tmp.rename(OUT)
+    status = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {}  # 그사이 바뀌었을 수 있어 다시 읽는다
+    status["chartsAsOf"] = as_of
+    st_path.write_text(json.dumps(status), encoding="utf-8")
     print(f"완료: 차트 {ok}개, 파일 {len(shards)}개")
 
 

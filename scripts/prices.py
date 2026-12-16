@@ -97,18 +97,52 @@ def main():
     p1 = d2ts(start) - 5 * 86400
     p2 = int(datetime.now(timezone.utc).timestamp()) + 86400
 
-    out, miss = {}, 0
+    # 가장 최근 마감일(exp)을 먼저 구한다. 이미 그날 종가가 반영된 종목은 다시 받지 않는다.
+    exp = expected_session()
+    if not exp:
+        raise SystemExit("최근 거래일을 확인하지 못했습니다. 갱신 성공으로 기록하지 않습니다.")
+    st_path = DATA.parent / "docs" / "data" / "status.json"
+    status = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {}
+    pj = DATA.parent / "docs" / "data" / "prices.json"
+    old = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
+    wkey = sorted(f"{a}_{b}" for a, b in windows)
+    reuse_ok = old.get("windows") == wkey  # 새 분기 등으로 계산 구간이 바뀌면 전부 새로 받는다
+    oldp = old.get("prices", {}) if reuse_ok else {}
+    none = set(old.get("none", [])) if reuse_ok else set()  # 지난번에 Yahoo에서 아예 못 찾은 종목
+    # 직전 거래일 값에 머문 종목만 "곧 채워질 지연 종목"으로 본다(주말·휴일 포함 최대 4일 전).
+    # 그보다 오래 멈춘 종목은 상장폐지·거래정지 등으로 보고 기다리지 않는다.
+    recent = (datetime.fromisoformat(exp) - timedelta(days=4)).date().isoformat()
+    tick = {c: sec[c]["t"] for c in want}
+    behind = [t for t in tick.values() if t in oldp and recent <= oldp[t]["lastDate"] < exp]
+    fresh_new = [t for t in tick.values() if t not in oldp and t not in none]
+    if reuse_ok and status.get("pricesAsOf", "") >= exp and not behind and not fresh_new:
+        print(f"이미 최신입니다 (최근 마감일 {exp} 종가 반영 완료). 수집을 건너뜁니다.")
+        return
+    print(f"최근 마감일 {exp}: 새로 받을 종목 {len(tick) - sum(1 for t in tick.values() if t in oldp and oldp[t]['lastDate'] >= exp)}개 "
+          f"(이미 최신 {sum(1 for t in tick.values() if t in oldp and oldp[t]['lastDate'] >= exp)}개는 재사용)", flush=True)
+
+    out, miss, none_now = {}, 0, []
     symcache = yahoo.load_cache()
     for n, c in enumerate(want, 1):
         t = sec[c]["t"]
+        r0 = oldp.get(t)
+        if r0 and r0["lastDate"] >= exp:  # 이미 최신 종가가 있으면 그대로 쓴다
+            out[t] = r0
+            continue
         res = fetch_chart(t, sec[c].get("n"), p1, p2, symcache)
         time.sleep(0.25)
         if not res or not res.get("timestamp"):
             miss += 1
+            none_now.append(t)
+            if r0:  # 이번에 못 받았어도 이전 값은 남긴다
+                out[t] = r0
             continue
         rows = daily_rows(res)
         if not rows:
             miss += 1
+            none_now.append(t)
+            if r0:
+                out[t] = r0
             continue
         rec = {"last": round(rows[-1][1], 2), "lastDate": rows[-1][0], "win": {}}
         if len(rows) > 1:
@@ -137,9 +171,14 @@ def main():
         raise SystemExit(f"주가 수집 실패가 많아 중단합니다 ({len(out)}/{len(want)}개). 기존 데이터는 유지됩니다.")
 
     yahoo.save_cache(symcache)
-    (DATA.parent / "docs" / "data" / "prices.json").write_text(
+    pj.write_text(
         json.dumps(
-            {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "prices": out},
+            {
+                "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "windows": wkey,
+                "none": sorted(none_now),
+                "prices": out,
+            },
             separators=(",", ":"),
         ),
         encoding="utf-8",
@@ -147,19 +186,16 @@ def main():
     print(f"완료: 주가 {len(out)}개 저장, 실패 {miss}개")
 
     # 성공 판정: 그저 받았다는 것만으로는 부족하고, 가장 최근 마감일의 종가가 실제로 반영돼야 한다.
-    # (Yahoo가 종가를 늦게 채우면 거의 모든 종목이 하루 전 값에 머문다 → 실패로 보고 "갱신" 날짜를 올리지 않는다.)
-    exp = expected_session()
-    if not exp:
-        raise SystemExit("최근 거래일을 확인하지 못했습니다. 갱신 성공으로 기록하지 않습니다.")
+    # (Yahoo가 종가를 늦게 채우면 거의 모든 종목이 하루 전 값에 머문다 → 실패로 보고 "갱신" 날짜를 올리지 않는다.
+    #  그 경우 다음 실행에서 뒤처진 종목만 다시 받는다.)
     fresh = sum(1 for r in out.values() if r["lastDate"] >= exp)
     print(f"최근 마감일 {exp}: 반영 {fresh}/{len(out)}개", flush=True)
     if fresh < 0.9 * len(out):
         raise SystemExit(f"{exp} 종가가 아직 반영되지 않았습니다 ({fresh}/{len(out)}개). 갱신 실패로 처리합니다.")
-    st = DATA.parent / "docs" / "data" / "status.json"
-    cur = json.loads(st.read_text(encoding="utf-8")) if st.exists() else {}
-    cur["prices"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    cur["pricesAsOf"] = exp
-    st.write_text(json.dumps(cur), encoding="utf-8")
+    status = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {}
+    status["prices"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    status["pricesAsOf"] = exp
+    st_path.write_text(json.dumps(status), encoding="utf-8")
 
 
 if __name__ == "__main__":
