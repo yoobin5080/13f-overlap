@@ -528,12 +528,10 @@ async function load() {
     const want = new Set(active.filter(i => [...tg].some(t => i.tags.includes(t))).map(i => i.id));
     S.tagsOn = tg.size && want.size === S.sel.size && [...want].every(id => S.sel.has(id)) ? tg : new Set();
     const latest = active.map(i => i.period).sort().pop();
-    /* 갱신 날짜는 13F 수집일이 아니라 주가의 최근 종가일을 보여 준다(13F는 분기에 한 번만 바뀐다) */
-    /* 종목마다 최근 종가일이 조금씩 다를 수 있어, 가장 많은 종목이 가진 날짜를 대표로 쓴다 */
-    const cnt = {};
-    for (const v of Object.values(S.prices)) if (v.lastDate) cnt[v.lastDate] = (cnt[v.lastDate] || 0) + 1;
-    const px = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0];
-    $('#asof').textContent = `공시 기준 ${latest}   ${px ? `주가 ${px} 종가` : `수집 ${S.generated.slice(0, 10)}`}`;
+    /* 갱신 = 13F 수집이든 주가 수집이든 가장 최근에 데이터를 새로 받은 날(사용자 현지 날짜) */
+    const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    const upd = [day(h.generated), day(p.generated)].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
+    $('#asof').textContent = `공시 기준 ${latest}   갱신 ${upd}`;
     renderPresets(); syncControls(); refresh();
   } catch (e) {
     $('#rows').innerHTML = `<li class="empty"><b>데이터를 불러오지 못했습니다.</b>잠시 후 다시 시도해 주세요. (${esc(e.message)})</li>`;
