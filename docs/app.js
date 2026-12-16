@@ -529,10 +529,14 @@ async function load() {
     const want = new Set(active.filter(i => [...tg].some(t => i.tags.includes(t))).map(i => i.id));
     S.tagsOn = tg.size && want.size === S.sel.size && [...want].every(id => S.sel.has(id)) ? tg : new Set();
     const latest = active.map(i => i.period).sort().pop();
-    /* 갱신 = 13F든 주가든 수집에 성공한 가장 최근 날짜(데이터가 그대로여도 받는 데 성공했으면 갱신).
-       수집이 실패하면 성공 시각이 바뀌지 않으므로 옛 날짜가 그대로 남는다. 날짜는 사용자 현지 기준. */
+    /* "공시 기준" = 13F가 가리키는 분기 말일(위의 latest). "갱신" = 주가 갱신에 성공한 날짜.
+       주가는 최근 마감일 종가가 실제로 반영돼야 성공으로 기록되고, 실패하면 옛 날짜가 그대로 남는다. 날짜는 현지 기준. */
     const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-    const upd = [day(st && st.holdings), day(h.generated), day(p.generated)].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
+    const cnt = {};
+    for (const v of Object.values(S.prices)) if (v.lastDate) cnt[v.lastDate] = (cnt[v.lastDate] || 0) + 1;
+    const pxLast = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0] || '';
+    /* 기록 파일이 아직 없던 시기의 대체값: 대부분 종목이 가진 최근 종가일 */
+    const upd = day(st && st.prices) || pxLast || S.generated.slice(0, 10);
     $('#asof').textContent = `공시 기준 ${latest}   갱신 ${upd}`;
     renderPresets(); syncControls(); refresh();
   } catch (e) {

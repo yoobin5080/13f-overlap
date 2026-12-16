@@ -195,16 +195,52 @@ def map_tickers(cusips, cache):
         figi_lookup(retry, "ID_CINS", batch, wait, headers, cache, "CINS")
 
 
+STATE = DATA / "filings_state.json"  # 마지막으로 반영한 공시 번호(투자자별). 새 공시가 있는지 가볍게 확인하는 기준
+
+
+def write_status(**kv):
+    """docs/data/status.json 에 항목별 마지막 '성공' 시각을 합쳐 기록한다."""
+    p = ROOT / "docs" / "data" / "status.json"
+    cur = load_json(p, {})
+    cur.update(kv)
+    p.write_text(json.dumps(cur), encoding="utf-8")
+
+
 def main():
     investors = load_json(DATA / "investors.json", [])
     only = set(sys.argv[1:])
     result, all_cusips, names = [], set(), {}
     collected = []  # (투자자, 공시이름, [스냅샷...])
+
+    # 1단계: 투자자별 최근 공시 목록만 확인한다(요청 1번씩). 13F는 분기에 한 번만 바뀌므로 대부분 여기서 끝난다.
+    meta, fp = {}, {}
     for inv in investors:
         if only and inv["id"] not in only:
             continue
         try:
             fname, filings = latest_13f(inv["cik"])
+            meta[inv["id"]] = (fname, filings)
+            fp[inv["id"]] = [f["acc"] for f in filings]
+        except Exception as e:
+            print(f"! {inv['id']} 공시 목록 확인 실패: {e}", flush=True)
+    wanted = [i for i in investors if not only or i["id"] in only]
+    if not only and len(meta) < 0.8 * len(wanted):
+        sys.exit(f"공시 목록 확인 실패가 많아 중단합니다 ({len(meta)}/{len(wanted)}명). 기존 데이터는 유지됩니다.")
+    state = load_json(STATE, {})
+    target = ROOT / "docs" / "data" / "holdings.json"
+    changed = [k for k, v in fp.items() if state.get(k) != v]
+    if not only and not changed and target.exists() and not os.environ.get("FORCE_FULL"):
+        write_status(holdings=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        print(f"새 공시 없음 ({len(meta)}명 확인). 원문 수집을 건너뜁니다.")
+        return
+    if changed:
+        print(f"새 공시 {len(changed)}명: {', '.join(changed)}", flush=True)
+
+    for inv in investors:
+        if only and inv["id"] not in only:
+            continue
+        try:
+            fname, filings = meta.get(inv["id"]) or latest_13f(inv["cik"])
             if not filings:
                 print(f"- {inv['id']}: 13F 없음", flush=True)
                 continue
@@ -218,7 +254,6 @@ def main():
             print(f"! {inv['id']}: {e}", flush=True)
 
     # 안전장치: 일시적 차단 등으로 대부분 실패했다면 기존 데이터를 덮어쓰지 않고 중단한다.
-    wanted = [i for i in investors if not only or i["id"] in only]
     if not only and len(collected) < 0.8 * len(wanted):
         sys.exit(f"수집 실패가 많아 중단합니다 ({len(collected)}/{len(wanted)}명). 기존 데이터는 유지됩니다.")
 
@@ -263,12 +298,11 @@ def main():
         "securities": securities,
         "investors": result,
     }
-    target = ROOT / "docs" / "data" / "holdings.json"
     old = load_json(target, {})
-    # 수집에 성공한 시각은 데이터가 같아도 따로 기록한다 (화면의 "갱신" 날짜). 실패하면 여기까지 오지 못하므로 그대로 남는다.
-    (ROOT / "docs" / "data" / "status.json").write_text(
-        json.dumps({"holdings": out["generated"]}), encoding="utf-8"
-    )
+    # 수집에 성공했다는 기록(화면의 "갱신" 날짜)과 반영한 공시 번호. 실패하면 여기까지 오지 못하므로 그대로 남는다.
+    write_status(holdings=out["generated"])
+    if not only:
+        STATE.write_text(json.dumps({**state, **fp}, ensure_ascii=False, indent=0), encoding="utf-8")
     if old.get("securities") == securities and old.get("investors") == result:
         print("\n변경 없음: 기존 파일을 그대로 둡니다 (수집 성공 시각은 status.json에 기록).")
         return

@@ -36,6 +36,19 @@ def fetch_chart(ticker, name, p1, p2, symcache):
     return yahoo.chart(alt, interval="1d", p1=p1, p2=p2) if alt else None
 
 
+def expected_session():
+    """가장 최근에 '마감된' 미국 거래일(YYYY-MM-DD). 휴장일은 Yahoo에 봉이 없으므로 자동으로 건너뛴다.
+    기준 종목(SPY)의 일봉 중 마감 시각(미국 동부 16시, 여유 포함 UTC 21:30)이 지난 가장 최근 봉의 날짜.
+    종가 값이 비어 있어도(Yahoo가 아직 못 채움) 봉이 있으면 그 날짜가 '있어야 할 종가일'이다."""
+    now = int(datetime.now(timezone.utc).timestamp())
+    res = yahoo.chart("SPY", interval="1d", p1=now - 8 * 86400, p2=now + 86400)
+    if not res or not res.get("timestamp"):
+        return None
+    days = [datetime.fromtimestamp(ts, timezone.utc) for ts in res["timestamp"]]
+    done = [t.date().isoformat() for t in days if now >= int(t.replace(hour=21, minute=30, second=0).timestamp())]
+    return max(done) if done else None
+
+
 def main():
     d = json.loads((DATA.parent / "docs" / "data" / "holdings.json").read_text(encoding="utf-8"))
     sec, invs = d["securities"], [i for i in d["investors"] if not i["stale"]]
@@ -114,6 +127,21 @@ def main():
         encoding="utf-8",
     )
     print(f"완료: 주가 {len(out)}개 저장, 실패 {miss}개")
+
+    # 성공 판정: 그저 받았다는 것만으로는 부족하고, 가장 최근 마감일의 종가가 실제로 반영돼야 한다.
+    # (Yahoo가 종가를 늦게 채우면 거의 모든 종목이 하루 전 값에 머문다 → 실패로 보고 "갱신" 날짜를 올리지 않는다.)
+    exp = expected_session()
+    if not exp:
+        raise SystemExit("최근 거래일을 확인하지 못했습니다. 갱신 성공으로 기록하지 않습니다.")
+    fresh = sum(1 for r in out.values() if r["lastDate"] >= exp)
+    print(f"최근 마감일 {exp}: 반영 {fresh}/{len(out)}개", flush=True)
+    if fresh < 0.9 * len(out):
+        raise SystemExit(f"{exp} 종가가 아직 반영되지 않았습니다 ({fresh}/{len(out)}개). 갱신 실패로 처리합니다.")
+    st = DATA.parent / "docs" / "data" / "status.json"
+    cur = json.loads(st.read_text(encoding="utf-8")) if st.exists() else {}
+    cur["prices"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    cur["pricesAsOf"] = exp
+    st.write_text(json.dumps(cur), encoding="utf-8")
 
 
 if __name__ == "__main__":
