@@ -528,9 +528,13 @@ async function load() {
     const want = new Set(active.filter(i => [...tg].some(t => i.tags.includes(t))).map(i => i.id));
     S.tagsOn = tg.size && want.size === S.sel.size && [...want].every(id => S.sel.has(id)) ? tg : new Set();
     const latest = active.map(i => i.period).sort().pop();
-    /* 갱신 = 13F 수집이든 주가 수집이든 가장 최근에 데이터를 새로 받은 날(사용자 현지 날짜) */
+    /* 갱신 = 실제로 새 데이터가 들어온 가장 최근 날짜. 수집을 시도한 날이 아니라 데이터 자체의 날짜를 쓴다.
+       13F는 파일이 바뀐 날(변경이 없으면 파일도 그대로), 주가는 가장 많은 종목이 가진 최근 종가일. */
     const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-    const upd = [day(h.generated), day(p.generated)].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
+    const cnt = {};
+    for (const v of Object.values(S.prices)) if (v.lastDate) cnt[v.lastDate] = (cnt[v.lastDate] || 0) + 1;
+    const px = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0] || '';
+    const upd = [day(h.generated), px].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
     $('#asof').textContent = `공시 기준 ${latest}   갱신 ${upd}`;
     renderPresets(); syncControls(); refresh();
   } catch (e) {
