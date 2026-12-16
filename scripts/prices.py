@@ -36,6 +36,29 @@ def fetch_chart(ticker, name, p1, p2, symcache):
     return yahoo.chart(alt, interval="1d", p1=p1, p2=p2) if alt else None
 
 
+def daily_rows(res):
+    """일봉 응답을 (날짜, 종가, 고가, 저가, 거래량) 목록으로 바꾼다.
+    Yahoo는 마감 뒤에도 한동안 마지막 일봉의 종가 칸을 비워 두는 일이 있다. 그때 같은 응답의 현재가(regularMarketPrice)가
+    마감 이후 시각의 값이면 그것이 그날의 종가이므로 대신 쓴다. (Yahoo 사이트에 보이는 값도 이것이다.)"""
+    q = res["indicators"]["quote"][0]
+    ts = res["timestamp"]
+    rows = [
+        (datetime.fromtimestamp(t, timezone.utc).date().isoformat(), cl, hi, lo, vo)
+        for t, cl, hi, lo, vo in zip(ts, q["close"], q["high"], q["low"], q["volume"])
+        if cl is not None and hi is not None and lo is not None
+    ]
+    m = res.get("meta") or {}
+    price, mt = m.get("regularMarketPrice"), m.get("regularMarketTime")
+    if price and mt and ts and q["close"][-1] is None:
+        open_ts = ts[-1]  # 마지막 봉의 시작(개장) 시각
+        same_day = datetime.fromtimestamp(mt, timezone.utc).date() == datetime.fromtimestamp(open_ts, timezone.utc).date()
+        if same_day and mt >= open_ts + int(6.5 * 3600):  # 정규장 6.5시간이 지난 뒤의 값 = 마감 후 확정 가격
+            hi = m.get("regularMarketDayHigh") or price
+            lo = m.get("regularMarketDayLow") or price
+            rows.append((datetime.fromtimestamp(open_ts, timezone.utc).date().isoformat(), price, hi, lo, m.get("regularMarketVolume") or 0))
+    return rows
+
+
 def expected_session():
     """가장 최근에 '마감된' 미국 거래일(YYYY-MM-DD). 휴장일은 Yahoo에 봉이 없으므로 자동으로 건너뛴다.
     기준 종목(SPY)의 일봉 중 마감 시각(미국 동부 16시, 여유 포함 UTC 21:30)이 지난 가장 최근 봉의 날짜.
@@ -83,12 +106,7 @@ def main():
         if not res or not res.get("timestamp"):
             miss += 1
             continue
-        q = res["indicators"]["quote"][0]
-        rows = [
-            (datetime.fromtimestamp(ts, timezone.utc).date().isoformat(), cl, hi, lo, vo)
-            for ts, cl, hi, lo, vo in zip(res["timestamp"], q["close"], q["high"], q["low"], q["volume"])
-            if cl is not None and hi is not None and lo is not None
-        ]
+        rows = daily_rows(res)
         if not rows:
             miss += 1
             continue
