@@ -511,10 +511,11 @@ function bind() {
 async function load() {
   $('#rows').innerHTML = '<li class="skel"></li>'.repeat(7);
   try {
-    const [h, p, co] = await Promise.all([
+    const [h, p, co, st] = await Promise.all([
       fetch('data/holdings.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { prices: {} }).catch(() => ({ prices: {} })),
       fetch('data/companies.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})), /* 종목 설명은 없어도 앱은 동작한다 */
+      fetch('data/status.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]);
     S.secs = h.securities; S.prices = p.prices || {}; S.generated = h.generated; S.co = co || {};
     S.invs = h.investors.map(i => ({ ...i, total: Object.values(i.holdings).reduce((a, v) => a + v[1], 0) || 1 }));
@@ -528,13 +529,10 @@ async function load() {
     const want = new Set(active.filter(i => [...tg].some(t => i.tags.includes(t))).map(i => i.id));
     S.tagsOn = tg.size && want.size === S.sel.size && [...want].every(id => S.sel.has(id)) ? tg : new Set();
     const latest = active.map(i => i.period).sort().pop();
-    /* 갱신 = 실제로 새 데이터가 들어온 가장 최근 날짜. 수집을 시도한 날이 아니라 데이터 자체의 날짜를 쓴다.
-       13F는 파일이 바뀐 날(변경이 없으면 파일도 그대로), 주가는 가장 많은 종목이 가진 최근 종가일. */
+    /* 갱신 = 13F든 주가든 수집에 성공한 가장 최근 날짜(데이터가 그대로여도 받는 데 성공했으면 갱신).
+       수집이 실패하면 성공 시각이 바뀌지 않으므로 옛 날짜가 그대로 남는다. 날짜는 사용자 현지 기준. */
     const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-    const cnt = {};
-    for (const v of Object.values(S.prices)) if (v.lastDate) cnt[v.lastDate] = (cnt[v.lastDate] || 0) + 1;
-    const px = Object.entries(cnt).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0] || '';
-    const upd = [day(h.generated), px].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
+    const upd = [day(st && st.holdings), day(h.generated), day(p.generated)].filter(Boolean).sort().pop() || S.generated.slice(0, 10);
     $('#asof').textContent = `공시 기준 ${latest}   갱신 ${upd}`;
     renderPresets(); syncControls(); refresh();
   } catch (e) {

@@ -265,8 +265,12 @@ def main():
     }
     target = ROOT / "docs" / "data" / "holdings.json"
     old = load_json(target, {})
+    # 수집에 성공한 시각은 데이터가 같아도 따로 기록한다 (화면의 "갱신" 날짜). 실패하면 여기까지 오지 못하므로 그대로 남는다.
+    (ROOT / "docs" / "data" / "status.json").write_text(
+        json.dumps({"holdings": out["generated"]}), encoding="utf-8"
+    )
     if old.get("securities") == securities and old.get("investors") == result:
-        print("\n변경 없음: 기존 파일을 그대로 둡니다 (갱신 시각도 유지).")
+        print("\n변경 없음: 기존 파일을 그대로 둡니다 (수집 성공 시각은 status.json에 기록).")
         return
     target.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     unmapped = sum(1 for s in securities.values() if not s["t"])
