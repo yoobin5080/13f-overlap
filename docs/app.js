@@ -29,7 +29,7 @@ const PAGE = 60;
 const S = {
   invs: [], secs: {}, prices: {}, co: {}, sel: new Set(), tagsOn: new Set(), generated: '',
   mine: LS.get('mine', []),
-  f: Object.assign({ nasdaq: false, notMine: false, min: 2, sort: 'n', q: '' }, LS.get('f', {})),
+  f: Object.assign({ nasdaq: false, mine: false, notMine: false, min: 2, sort: 'n', q: '' }, LS.get('f', {})),
   invQ: '', shown: PAGE, rowsByC: new Map(), tickerIdx: new Map(),
 };
 
@@ -109,7 +109,9 @@ function renderOverlap() {
     const s = S.secs[r.c];
     if (r.n < S.f.min) return false;
     if (S.f.nasdaq && s.x !== 'NASDAQ') return false;
-    if (S.f.notMine && s.t && ms.has(norm(s.t))) return false;
+    const own = !!(s.t && ms.has(norm(s.t)));
+    if (S.f.mine && !own) return false;
+    if (S.f.notMine && own) return false;
     if (q && !((s.t || '').toLowerCase().includes(q) || (s.n || '').toLowerCase().includes(q))) return false;
     return true;
   });
@@ -120,6 +122,10 @@ function renderOverlap() {
   const box = $('#rows');
   if (!sel.length) {
     box.innerHTML = `<li class="empty"><b>선택된 투자자가 없습니다.</b>투자자 탭에서 한 명 이상 골라 주세요.</li>`;
+    $('#more').hidden = true; return;
+  }
+  if (!rows.length && S.f.mine && !S.mine.length) {
+    box.innerHTML = `<li class="empty"><b>아직 등록한 종목이 없습니다.</b>내 종목 탭에서 보유 종목을 입력하면 여기서 모아 볼 수 있습니다.</li>`;
     $('#more').hidden = true; return;
   }
   if (!rows.length) {
@@ -490,7 +496,12 @@ function bind() {
     saveSel(); refresh();
   });
 
-  $$('.seg').forEach(b => b.addEventListener('click', () => { S.f[b.dataset.f] = !S.f[b.dataset.f]; LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); }));
+  $$('.seg').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.f; S.f[k] = !S.f[k];
+    /* 내 보유만과 내 미보유만은 동시에 켜면 항상 빈 목록이 되므로 서로 배타적으로 둔다 */
+    if (S.f[k] && k === 'mine') S.f.notMine = false;
+    if (S.f[k] && k === 'notMine') S.f.mine = false;
+    LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); }));
   $('#min-dec').addEventListener('click', () => { S.f.min = Math.max(1, S.f.min - 1); LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); });
   $('#min-inc').addEventListener('click', () => { S.f.min = Math.min(Math.max(2, S.sel.size), S.f.min + 1); LS.set('f', S.f); syncControls(); S.shown = PAGE; renderOverlap(); });
   $('#sort').addEventListener('change', e => { S.f.sort = e.target.value; LS.set('f', S.f); S.shown = PAGE; renderOverlap(); });
